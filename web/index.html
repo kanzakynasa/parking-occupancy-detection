@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Parking Occupancy Detection — Hybrid ROI + CNN</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #273449;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --green-soft: rgba(34, 197, 94, 0.14);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.14);
+      --amber: #f59e0b;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 45%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    header {
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-icon {
+      width: 40px; height: 40px; border-radius: 10px;
+      background: linear-gradient(135deg, #0ea5e9, #22c55e);
+      display: grid; place-items: center; font-weight: 800; font-size: 18px; color: #0b1120;
+    }
+    .brand h1 { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+    .brand p { font-size: 12px; color: var(--muted); }
+
+    .tabs { display: flex; gap: 8px; }
+    .tab-btn {
+      background: transparent; border: 1px solid var(--border); color: var(--muted);
+      padding: 8px 16px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 13px;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { border-color: var(--accent); color: var(--text); }
+    .tab-btn.active { background: var(--accent); border-color: var(--accent); color: #0b1120; }
+
+    .container { max-width: 1360px; margin: 0 auto; padding: 22px 24px 48px; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .grid-main { display: grid; grid-template-columns: 350px 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 1024px) { .grid-main { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+    }
+    .card h2 { font-size: 15px; font-weight: 700; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+    .card h3 { font-size: 13px; font-weight: 600; color: var(--muted); margin: 14px 0 6px; text-transform: uppercase; letter-spacing: 0.04em; }
+
+    .control-group { margin-bottom: 14px; }
+    label { display: block; font-size: 12.5px; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
+    select, input[type="file"] {
+      width: 100%; background: var(--surface-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: 9px; padding: 9px 11px; font-size: 13px;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+
+    .mode-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; background: var(--surface-2); padding: 4px; border-radius: 10px; }
+    .mode-btn {
+      border: none; background: transparent; color: var(--muted); padding: 8px; border-radius: 8px;
+      font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
+    .mode-btn.active { background: var(--surface); color: var(--text); box-shadow: 0 2px 6px rgba(0,0,0,0.25); }
+
+    .btn-row { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .btn {
+      width: 100%; padding: 10px 14px; border-radius: 10px; border: none;
+      font-weight: 700; font-size: 13.5px; cursor: pointer; transition: transform 0.1s, opacity 0.15s;
+    }
+    .btn:active { transform: scale(0.99); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: linear-gradient(135deg, #0ea5e9, #22c55e); color: #0b1120; }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: var(--red-soft); color: #fca5a5; border: 1px solid rgba(239,68,68,0.3); }
+
+    .small-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .hint {
+      font-size: 12px; color: var(--muted); background: rgba(56, 189, 248, 0.08);
+      border: 1px solid rgba(56, 189, 248, 0.22); padding: 9px 11px; border-radius: 9px; margin-top: 8px;
+    }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 16px; }
+    @media (max-width: 900px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .kpi {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+    }
+    .kpi .kpi-label { font-size: 11.5px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi .kpi-val { font-size: 24px; font-weight: 800; margin-top: 4px; }
+    .kpi .kpi-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+    .kpi.green .kpi-val { color: var(--green); }
+    .kpi.red .kpi-val { color: var(--red); }
+    .kpi.cyan .kpi-val { color: var(--accent); }
+    .kpi.amber .kpi-val { color: var(--amber); }
+
+    .canvas-stage {
+      position: relative; background: #020617; border-radius: 12px; border: 1px solid var(--border);
+      overflow: hidden; min-height: 360px; display: grid; place-items: center;
+    }
+    .canvas-stage canvas, .canvas-stage img { max-width: 100%; height: auto; display: block; }
+    .canvas-stage canvas { cursor: crosshair; }
+
+    .view-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; flex-wrap: wrap; }
+    .legend { display: flex; gap: 14px; font-size: 12.5px; color: var(--muted); align-items: center; }
+    .dot { width: 10px; height: 10px; border-radius: 3px; display: inline-block; margin-right: 5px; }
+    .dot.green { background: var(--green); }
+    .dot.red { background: var(--red); }
+    .dot.cyan { background: var(--accent); }
+
+    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+    @media (max-width: 900px) { .compare-grid { grid-template-columns: 1fr; } }
+
+    .slots-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(126px, 1fr)); gap: 10px;
+      max-height: 360px; overflow-y: auto; padding-right: 4px; margin-top: 12px;
+    }
+    .slot-card {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 8px;
+      text-align: center; font-size: 11.5px;
+    }
+    .slot-card.empty { border-color: rgba(34, 197, 94, 0.45); }
+    .slot-card.occupied { border-color: rgba(239, 68, 68, 0.45); }
+    .slot-card img { width: 64px; height: 64px; border-radius: 6px; object-fit: cover; margin: 4px auto; display: block; }
+    .badge {
+      display: inline-block; padding: 2px 7px; border-radius: 99px; font-size: 10.5px; font-weight: 700; text-transform: uppercase;
+    }
+    .badge.empty { background: var(--green-soft); color: var(--green); }
+    .badge.occupied { background: var(--red-soft); color: #f87171; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { color: var(--muted); font-size: 12px; text-transform: uppercase; background: var(--surface-2); }
+
+    .vis-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 18px; margin-top: 18px; }
+    @media (max-width: 600px) { .vis-grid { grid-template-columns: 1fr; } }
+    .vis-card img { width: 100%; border-radius: 10px; background: #fff; margin-top: 8px; }
+
+    .status-pill {
+      font-size: 12px; padding: 4px 10px; border-radius: 99px;
+      background: var(--green-soft); color: var(--green); border: 1px solid rgba(34,197,94,0.35);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">P</div>
+        <div>
+          <h1>Smart Parking Occupancy Detection</h1>
+          <p>Hybrid Region of Interest (OpenCV) + Deep Learning (Custom CNN &amp; MobileNetV2) • PKLot Dataset</p>
+        </div>
+      </div>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="demo">Prototype Demo ROI</button>
+        <button class="tab-btn" data-tab="eval">Evaluasi &amp; Visualisasi Model</button>
+        <span class="status-pill" id="devicePill">Memuat...</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: PROTOTYPE DEMO -->
+    <section id="tab-demo" class="tab-panel active">
+      <div class="grid-main">
+        <!-- Left Sidebar Controls -->
+        <aside class="card">
+          <h2>Konfigurasi Deteksi</h2>
+
+          <div class="control-group">
+            <label>Sumber Citra Kamera Parkir</label>
+            <div class="mode-switch">
+              <button class="mode-btn active" id="btnModeSample">Sampel CCTV PKLot</button>
+              <button class="mode-btn" id="btnModeUpload">Upload &amp; Gambar ROI</button>
+            </div>
+          </div>
+
+          <div id="sampleControls" class="control-group">
+            <label for="sampleSelect">Pilih Sampel Kamera Parkir</label>
+            <select id="sampleSelect"></select>
+            <div class="hint" id="sampleInfo">Memuat daftar sampel PKLot...</div>
+          </div>
+
+          <div id="uploadControls" class="control-group" style="display:none;">
+            <label for="fileInput">Upload Foto Area Parkir (JPG / PNG)</label>
+            <input type="file" id="fileInput" accept="image/*" />
+            <div class="hint">
+              Klik &amp; tarik mouse pada kanvas di sebelah kanan untuk menggambar kotak <strong>ROI slot parkir</strong>. Jumlah ROI saat ini: <strong id="roiCountLabel">0</strong>.
+            </div>
+            <div class="small-btns">
+              <button class="btn btn-secondary" id="btnUndoRoi" type="button">Hapus ROI Terakhir</button>
+              <button class="btn btn-danger" id="btnClearRoi" type="button">Bersihkan Semua</button>
+            </div>
+          </div>
+
+          <h3>Model Deep Learning</h3>
+          <div class="control-group">
+            <label for="modelSelect">Arsitektur Klasifikasi</label>
+            <select id="modelSelect">
+              <option value="custom_cnn">Custom CNN (Baseline — 3 Conv Blocks)</option>
+              <option value="mobilenetv2">MobileNetV2 (Transfer Learning ImageNet)</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="thresholdRange">Ambang Probabilitas Occupied: <strong id="thresholdVal">0.50</strong></label>
+            <input type="range" id="thresholdRange" min="0.10" max="0.90" step="0.05" value="0.50" />
+          </div>
+
+          <div class="btn-row">
+            <button class="btn btn-primary" id="btnDetect" type="button">Jalankan Deteksi Okupansi</button>
+            <button class="btn btn-secondary" id="btnCompare" type="button">Bandingkan Custom CNN vs MobileNetV2</button>
+          </div>
+        </aside>
+
+        <!-- Right Main Visualization -->
+        <div>
+          <div class="kpi-grid">
+            <div class="kpi cyan">
+              <div class="kpi-label">Total Slot ROI</div>
+              <div class="kpi-val" id="kpiTotal">-</div>
+              <div class="kpi-sub">Koordinat diproses</div>
+            </div>
+            <div class="kpi green">
+              <div class="kpi-label">Slot Tersedia</div>
+              <div class="kpi-val" id="kpiEmpty">-</div>
+              <div class="kpi-sub">Status: Empty</div>
+            </div>
+            <div class="kpi red">
+              <div class="kpi-label">Slot Terisi</div>
+              <div class="kpi-val" id="kpiOccupied">-</div>
+              <div class="kpi-sub">Status: Occupied</div>
+            </div>
+            <div class="kpi amber">
+              <div class="kpi-label">Tingkat Okupansi</div>
+              <div class="kpi-val" id="kpiRate">-</div>
+              <div class="kpi-sub" id="kpiGtAcc">Ground Truth: -</div>
+            </div>
+            <div class="kpi">
+              <div class="kpi-label">Waktu Inferensi</div>
+              <div class="kpi-val" id="kpiTime">-</div>
+              <div class="kpi-sub" id="kpiModelName">Belum dijalankan</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="view-bar">
+              <h2 id="stageTitle">Preview Kamera Parkir &amp; Koordinat ROI</h2>
+              <div class="legend">
+                <span><i class="dot green"></i>Kosong (Empty)</span>
+                <span><i class="dot red"></i>Terisi (Occupied)</span>
+                <span><i class="dot cyan"></i>ROI Editor</span>
+              </div>
+            </div>
+
+            <div class="canvas-stage" id="stageContainer">
+              <canvas id="roiCanvas"></canvas>
+              <img id="resultImg" style="display:none;" alt="Hasil deteksi okupansi parkir" />
+            </div>
+
+            <div id="compareSection" style="display:none;">
+              <h3>Perbandingan Langsung Custom CNN vs MobileNetV2</h3>
+              <div class="compare-grid">
+                <div class="card" style="padding:12px;">
+                  <div id="cmpCnnTitle" style="font-weight:700; margin-bottom:8px; font-size:13px;">Custom CNN</div>
+                  <img id="cmpCnnImg" style="width:100%; border-radius:8px;" alt="Custom CNN Output" />
+                </div>
+                <div class="card" style="padding:12px;">
+                  <div id="cmpMobTitle" style="font-weight:700; margin-bottom:8px; font-size:13px;">MobileNetV2</div>
+                  <img id="cmpMobImg" style="width:100%; border-radius:8px;" alt="MobileNetV2 Output" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:16px;" id="slotsSection" hidden>
+            <div class="view-bar">
+              <h2>Detail Prediksi Per Slot (Potongan ROI 64×64)</h2>
+              <span style="font-size:12px; color:var(--muted);" id="slotsSummary"></span>
+            </div>
+            <div class="slots-grid" id="slotsGrid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: EVALUATION & VISUALIZATIONS -->
+    <section id="tab-eval" class="tab-panel">
+      <div class="card">
+        <h2>Ringkasan Evaluasi Independen pada Test Set PKLot (ROI Patches 64×64)</h2>
+        <p style="color:var(--muted); font-size:13px; margin-bottom:14px;" id="evalMeta">Memuat ringkasan metrik...</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Metrik Evaluasi</th>
+              <th>Custom CNN (Baseline)</th>
+              <th>MobileNetV2 (Transfer Learning)</th>
+            </tr>
+          </thead>
+          <tbody id="metricsTableBody"></tbody>
+        </table>
+      </div>
+
+      <div class="vis-grid" id="visGrid"></div>
+    </section>
+  </main>
+
+  <script>
+    const state = {
+      mode: "sample", // "sample" | "upload"
+      samples: [],
+      selectedSample: null,
+      uploadedDataUrl: null,
+      uploadedImageObj: null,
+      customRois: [], // [[x, y, w, h], ...]
+      drawing: false,
+      startPt: null,
+      currentPt: null,
+    };
+
+    const $ = (id) => document.getElementById(id);
+    const canvas = $("roiCanvas");
+    const ctx = canvas.getContext("2d");
+
+    // Tab switching
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        $("tab-" + btn.dataset.tab).classList.add("active");
+      });
+    });
+
+    // Mode switching
+    function setMode(mode) {
+      state.mode = mode;
+      $("btnModeSample").classList.toggle("active", mode === "sample");
+      $("btnModeUpload").classList.toggle("active", mode === "upload");
+      $("sampleControls").style.display = mode === "sample" ? "block" : "none";
+      $("uploadControls").style.display = mode === "upload" ? "block" : "none";
+      $("resultImg").style.display = "none";
+      $("compareSection").style.display = "none";
+      canvas.style.display = "block";
+      if (mode === "sample" && state.selectedSample) {
+        drawSamplePreview(state.selectedSample);
+      } else {
+        redrawUploadCanvas();
+      }
+    }
+    $("btnModeSample").addEventListener("click", () => setMode("sample"));
+    $("btnModeUpload").addEventListener("click", () => setMode("upload"));
+
+    $("thresholdRange").addEventListener("input", (e) => {
+      $("thresholdVal").textContent = parseFloat(e.target.value).toFixed(2);
+    });
+
+    function drawSamplePreview(sample) {
+      $("resultImg").style.display = "none";
+      canvas.style.display = "block";
+      $("stageTitle").textContent = "Preview Sampel CCTV + Koordinat ROI (" + sample.total_slots + " slot)";
+      const img = new Image();
+      img.onload = () => {
+        canvas.width = img.naturalWidth;
+        canvas.height = img.naturalHeight;
+        ctx.drawImage(img, 0, 0);
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = "#38bdf8";
+        ctx.fillStyle = "rgba(56, 189, 248, 0.14)";
+        sample.rois.forEach(([x, y, w, h]) => {
+          ctx.fillRect(x, y, w, h);
+          ctx.strokeRect(x, y, w, h);
+        });
+      };
+      img.src = "/api/samples/" + sample.file_name;
+      $("sampleInfo").innerHTML =
+        `<strong>${sample.title}</strong><br/>Total anotasi ROI: <strong>${sample.total_slots} slot</strong> • Resolusi: ${sample.width}×${sample.height}px`;
+    }
+
+    function redrawUploadCanvas() {
+      $("roiCountLabel").textContent = state.customRois.length;
+      if (!state.uploadedImageObj) {
+        canvas.width = 640;
+        canvas.height = 380;
+        ctx.fillStyle = "#0f172a";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "16px Segoe UI";
+        ctx.textAlign = "center";
+        ctx.fillText("Upload foto lahan parkir untuk menggambar kotak ROI", canvas.width / 2, canvas.height / 2);
+        return;
+      }
+      const img = state.uploadedImageObj;
+      canvas.width = img.naturalWidth;
+      canvas.height = img.naturalHeight;
+      ctx.drawImage(img, 0, 0);
+
+      state.customRois.forEach(([x, y, w, h], idx) => {
+        ctx.fillStyle = "rgba(56, 189, 248, 0.2)";
+        ctx.strokeStyle = "#38bdf8";
+        ctx.lineWidth = 2;
+        ctx.fillRect(x, y, w, h);
+        ctx.strokeRect(x, y, w, h);
+        ctx.fillStyle = "#fff";
+        ctx.font = "bold 12px Segoe UI";
+        ctx.fillText("#" + (idx + 1), x + 4, y + 14);
+      });
+
+      if (state.drawing && state.startPt && state.currentPt) {
+        const x = Math.min(state.startPt.x, state.currentPt.x);
+        const y = Math.min(state.startPt.y, state.currentPt.y);
+        const w = Math.abs(state.currentPt.x - state.startPt.x);
+        const h = Math.abs(state.currentPt.y - state.startPt.y);
+        ctx.strokeStyle = "#f59e0b";
+        ctx.setLineDash([5, 4]);
+        ctx.lineWidth = 2;
+        ctx.strokeRect(x, y, w, h);
+        ctx.setLineDash([]);
+      }
+    }
+
+    function getCanvasPos(evt) {
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / rect.width;
+      const scaleY = canvas.height / rect.height;
+      return {
+        x: Math.round((evt.clientX - rect.left) * scaleX),
+        y: Math.round((evt.clientY - rect.top) * scaleY),
+      };
+    }
+
+    canvas.addEventListener("mousedown", (e) => {
+      if (state.mode !== "upload" || !state.uploadedImageObj) return;
+      state.drawing = true;
+      state.startPt = getCanvasPos(e);
+      state.currentPt = state.startPt;
+    });
+    canvas.addEventListener("mousemove", (e) => {
+      if (!state.drawing) return;
+      state.currentPt = getCanvasPos(e);
+      redrawUploadCanvas();
+    });
+    window.addEventListener("mouseup", () => {
+      if (!state.drawing) return;
+      state.drawing = false;
+      if (state.startPt && state.currentPt) {
+        const x = Math.min(state.startPt.x, state.currentPt.x);
+        const y = Math.min(state.startPt.y, state.currentPt.y);
+        const w = Math.abs(state.currentPt.x - state.startPt.x);
+        const h = Math.abs(state.currentPt.y - state.startPt.y);
+        if (w >= 8 && h >= 8) {
+          state.customRois.push([x, y, w, h]);
+        }
+      }
+      state.startPt = null;
+      state.currentPt = null;
+      redrawUploadCanvas();
+    });
+
+    $("fileInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        state.uploadedDataUrl = reader.result;
+        state.customRois = [];
+        const img = new Image();
+        img.onload = () => {
+          state.uploadedImageObj = img;
+          $("resultImg").style.display = "none";
+          canvas.style.display = "block";
+          $("stageTitle").textContent = "Editor ROI Interaktif — Tarik mouse untuk menandai slot parkir";
+          redrawUploadCanvas();
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    $("btnUndoRoi").addEventListener("click", () => {
+      state.customRois.pop();
+      redrawUploadCanvas();
+    });
+    $("btnClearRoi").addEventListener("click", () => {
+      state.customRois = [];
+      redrawUploadCanvas();
+    });
+
+    $("sampleSelect").addEventListener("change", (e) => {
+      const item = state.samples.find((s) => s.id === e.target.value);
+      if (item) {
+        state.selectedSample = item;
+        $("compareSection").style.display = "none";
+        drawSamplePreview(item);
+      }
+    });
+
+    function buildPayload(includePatches = true) {
+      const threshold = parseFloat($("thresholdRange").value);
+      if (state.mode === "sample") {
+        if (!state.selectedSample) throw new Error("Sampel belum tersedia.");
+        return {
+          model_type: $("modelSelect").value,
+          threshold,
+          sample_id: state.selectedSample.id,
+          include_patches: includePatches,
+        };
+      }
+      if (!state.uploadedDataUrl) throw new Error("Upload foto parkir terlebih dahulu.");
+      if (state.customRois.length === 0) throw new Error("Gambar minimal 1 kotak ROI di atas foto.");
+      return {
+        model_type: $("modelSelect").value,
+        threshold,
+        image_b64: state.uploadedDataUrl,
+        rois: state.customRois,
+        include_patches: includePatches,
+      };
+    }
+
+    function updateKPIs(data, modelLabel) {
+      $("kpiTotal").textContent = data.total_slots;
+      $("kpiEmpty").textContent = data.empty_count;
+      $("kpiOccupied").textContent = data.occupied_count;
+      $("kpiRate").textContent = data.occupancy_rate.toFixed(1) + "%";
+      $("kpiTime").textContent = data.inference_ms.toFixed(1) + " ms";
+      $("kpiModelName").textContent = modelLabel;
+      $("kpiGtAcc").textContent =
+        data.gt_accuracy !== null && data.gt_accuracy !== undefined
+          ? `Akurasi vs GT: ${data.gt_accuracy}% (${data.gt_correct}/${data.gt_total})`
+          : "Mode Upload (Tanpa GT)";
+    }
+
+    function renderSlots(slots) {
+      const sec = $("slotsSection");
+      const grid = $("slotsGrid");
+      sec.hidden = false;
+      $("slotsSummary").textContent = `Menampilkan ${slots.length} potongan ROI (64×64 px)`;
+      grid.innerHTML = slots
+        .map((s) => {
+          const gtHtml = s.ground_truth
+            ? `<div style="color:${s.is_match ? "#4ade80" : "#f87171"}; font-size:10.5px;">GT: ${s.ground_truth} ${s.is_match ? "✓" : "✗"}</div>`
+            : "";
+          return `
+            <div class="slot-card ${s.label}">
+              <div style="font-weight:700;">Slot #${s.slot_id}</div>
+              ${s.patch_b64 ? `<img src="data:image/jpeg;base64,${s.patch_b64}" alt="Slot ${s.slot_id}" />` : ""}
+              <span class="badge ${s.label}">${s.label}</span>
+              <div style="color:var(--muted); margin-top:3px;">Conf: ${(s.confidence * 100).toFixed(1)}%</div>
+              ${gtHtml}
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    $("btnDetect").addEventListener("click", async () => {
+      try {
+        const payload = buildPayload(true);
+        $("btnDetect").disabled = true;
+        $("btnDetect").textContent = "Memproses inferensi ROI...";
+        const res = await fetch("/api/predict", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Gagal memproses");
+
+        const modelName = payload.model_type === "custom_cnn" ? "Custom CNN" : "MobileNetV2";
+        updateKPIs(data, modelName);
+        canvas.style.display = "none";
+        $("compareSection").style.display = "none";
+        $("resultImg").src = "data:image/jpeg;base64," + data.annotated_image_b64;
+        $("resultImg").style.display = "block";
+        $("stageTitle").textContent = `Hasil Deteksi Okupansi Real-Time (${modelName})`;
+        renderSlots(data.slots);
+      } catch (err) {
+        alert(err.message);
+      } finally {
+        $("btnDetect").disabled = false;
+        $("btnDetect").textContent = "Jalankan Deteksi Okupansi";
+      }
+    });
+
+    $("btnCompare").addEventListener("click", async () => {
+      try {
+        const payload = buildPayload(false);
+        $("btnCompare").disabled = true;
+        $("btnCompare").textContent = "Membandingkan kedua model...";
+        const res = await fetch("/api/compare", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            threshold: payload.threshold,
+            sample_id: payload.sample_id,
+            image_b64: payload.image_b64,
+            rois: payload.rois,
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.detail || "Gagal membandingkan");
+
+        const c = data.custom_cnn;
+        const m = data.mobilenetv2;
+        updateKPIs(c, "Custom CNN (Compare)");
+        $("compareSection").style.display = "block";
+        $("cmpCnnTitle").textContent = `Custom CNN — Kosong: ${c.empty_count}, Terisi: ${c.occupied_count} | ${c.inference_ms} ms` + (c.gt_accuracy != null ? ` | Akurasi: ${c.gt_accuracy}%` : "");
+        $("cmpCnnImg").src = "data:image/jpeg;base64," + c.annotated_image_b64;
+        $("cmpMobTitle").textContent = `MobileNetV2 — Kosong: ${m.empty_count}, Terisi: ${m.occupied_count} | ${m.inference_ms} ms` + (m.gt_accuracy != null ? ` | Akurasi: ${m.gt_accuracy}%` : "");
+        $("cmpMobImg").src = "data:image/jpeg;base64," + m.annotated_image_b64;
+      } catch (err) {
+        alert(err.message);
+      } finally {
+        $("btnCompare").disabled = false;
+        $("btnCompare").textContent = "Bandingkan Custom CNN vs MobileNetV2";
+      }
+    });
+
+    async function init() {
+      const res = await fetch("/api/info");
+      const info = await res.json();
+      $("devicePill").textContent = "Device: " + info.device.toUpperCase();
+
+      state.samples = info.samples || [];
+      const sel = $("sampleSelect");
+      sel.innerHTML = state.samples.map((s) => `<option value="${s.id}">${s.title}</option>`).join("");
+      if (state.samples.length > 0) {
+        const params = new URLSearchParams(window.location.search);
+        const startIdx = params.get("sample") ? parseInt(params.get("sample"), 10) : Math.min(2, state.samples.length - 1);
+        state.selectedSample = state.samples[Math.max(0, Math.min(startIdx, state.samples.length - 1))];
+        sel.value = state.selectedSample.id;
+        drawSamplePreview(state.selectedSample);
+        if (params.get("autorun") === "1") {
+          setTimeout(() => $("btnDetect").click(), 250);
+        }
+      }
+
+      if (info.metrics) {
+        const mc = info.metrics.custom_cnn;
+        const mm = info.metrics.mobilenetv2;
+        const ts = info.metrics.test_set;
+        $("evalMeta").textContent =
+          `Evaluasi dilakukan pada ${ts.evaluated_roi_patches.toLocaleString("id-ID")} potongan ROI uji (${ts.empty_patches} Empty, ${ts.occupied_patches} Occupied) yang diekstrak dari ${ts.source_split}.`;
+
+        const rows = [
+          ["Accuracy", `${(mc.accuracy * 100).toFixed(2)}% (${mc.accuracy.toFixed(4)})`, `${(mm.accuracy * 100).toFixed(2)}% (${mm.accuracy.toFixed(4)})`],
+          ["Precision", mc.precision.toFixed(4), mm.precision.toFixed(4)],
+          ["Recall", mc.recall.toFixed(4), mm.recall.toFixed(4)],
+          ["F1-Score", mc.f1_score.toFixed(4), mm.f1_score.toFixed(4)],
+          ["ROC-AUC", mc.roc_auc.toFixed(4), mm.roc_auc.toFixed(4)],
+          ["Kesalahan (FP / FN)", `${mc.total_errors} (FP=${mc.confusion_matrix.fp}, FN=${mc.confusion_matrix.fn})`, `${mm.total_errors} (FP=${mm.confusion_matrix.fp}, FN=${mm.confusion_matrix.fn})`],
+        ];
+        $("metricsTableBody").innerHTML = rows
+          .map((r) => `<tr><td><strong>${r[0]}</strong></td><td>${r[1]}</td><td>${r[2]}</td></tr>`)
+          .join("");
+      }
+
+      const visTitles = {
+        "kurva_pelatihan.png": "Kurva Pelatihan (Loss & Accuracy 15 Epoch)",
+        "confusion_matrix_custom_cnn.png": "Confusion Matrix — Custom CNN",
+        "confusion_matrix_mobilenetv2.png": "Confusion Matrix — MobileNetV2",
+        "roc_curve_comparison.png": "Perbandingan Kurva ROC-AUC",
+        "error_analysis_custom_cnn.png": "Error Analysis — Custom CNN (ROI Salah Prediksi)",
+        "error_analysis_mobilenetv2.png": "Error Analysis — MobileNetV2 (ROI Salah Prediksi)",
+        "roi_dashboard_demo.png": "Visualisasi Deteksi ROI Full-Frame CCTV",
+      };
+      $("visGrid").innerHTML = (info.visualizations || [])
+        .map(
+          (fn) => `
+          <div class="card vis-card">
+            <h2>${visTitles[fn] || fn}</h2>
+            <img src="/api/visualizations/${fn}" alt="${fn}" />
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    init();
+  </script>
+</body>
+</html>

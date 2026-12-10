@@ -1,0 +1,123 @@
+{
+  "test_set": {
+    "source_split": "test (1.242 citra full-frame, 70.684 anotasi ROI)",
+    "evaluated_roi_patches": 4000,
+    "empty_patches": 2000,
+    "occupied_patches": 2000
+  },
+  "custom_cnn": {
+    "accuracy": 0.9728,
+    "precision": 0.9513,
+    "recall": 0.9965,
+    "f1_score": 0.9734,
+    "roc_auc": 0.9898,
+    "confusion_matrix": {
+      "tn": 1898,
+      "fp": 102,
+      "fn": 7,
+      "tp": 1993
+    },
+    "total_samples": 4000,
+    "empty_support": 2000,
+    "occupied_support": 2000,
+    "total_errors": 109,
+    "classification_report": "              precision    recall  f1-score   support\n\n       empty     0.9963    0.9490    0.9721      2000\n    occupied     0.9513    0.9965    0.9734      2000\n\n    accuracy                         0.9728      4000\n   macro avg     0.9738    0.9728    0.9727      4000\nweighted avg     0.9738    0.9728    0.9727      4000\n"
+  },
+  "mobilenetv2": {
+    "accuracy": 0.9738,
+    "precision": 0.9553,
+    "recall": 0.994,
+    "f1_score": 0.9743,
+    "roc_auc": 0.9911,
+    "confusion_matrix": {
+      "tn": 1907,
+      "fp": 93,
+      "fn": 12,
+      "tp": 1988
+    },
+    "total_samples": 4000,
+    "empty_support": 2000,
+    "occupied_support": 2000,
+    "total_errors": 105,
+    "classification_report": "              precision    recall  f1-score   support\n\n       empty     0.9937    0.9535    0.9732      2000\n    occupied     0.9553    0.9940    0.9743      2000\n\n    accuracy                         0.9738      4000\n   macro avg     0.9745    0.9738    0.9737      4000\nweighted avg     0.9745    0.9738    0.9737      4000\n"
+  },
+  "best_model": "MobileNetV2",
+  "full_frame_sample_benchmark": {
+    "custom_cnn": [
+      {
+        "sample_id": "sample_01",
+        "total_slots": 100,
+        "gt_accuracy": 100.0,
+        "inference_ms": 196.37
+      },
+      {
+        "sample_id": "sample_02",
+        "total_slots": 100,
+        "gt_accuracy": 100.0,
+        "inference_ms": 201.01
+      },
+      {
+        "sample_id": "sample_03",
+        "total_slots": 100,
+        "gt_accuracy": 100.0,
+        "inference_ms": 221.7
+      },
+      {
+        "sample_id": "sample_04",
+        "total_slots": 100,
+        "gt_accuracy": 100.0,
+        "inference_ms": 208.81
+      },
+      {
+        "sample_id": "sample_05",
+        "total_slots": 28,
+        "gt_accuracy": 96.43,
+        "inference_ms": 74.05
+      },
+      {
+        "sample_id": "sample_06",
+        "total_slots": 40,
+        "gt_accuracy": 100.0,
+        "inference_ms": 104.47
+      }
+    ],
+    "mobilenetv2": [
+      {
+        "sample_id": "sample_01",
+        "total_slots": 100,
+        "gt_accuracy": 100.0,
+        "inference_ms": 208.53
+      },
+      {
+        "sample_id": "sample_02",
+        "total_slots": 100,
+        "gt_accuracy": 100.0,
+        "inference_ms": 244.2
+      },
+      {
+        "sample_id": "sample_03",
+        "total_slots": 100,
+        "gt_accuracy": 100.0,
+        "inference_ms": 211.22
+      },
+      {
+        "sample_id": "sample_04",
+        "total_slots": 100,
+        "gt_accuracy": 100.0,
+        "inference_ms": 207.69
+      },
+      {
+        "sample_id": "sample_05",
+        "total_slots": 28,
+        "gt_accuracy": 96.43,
+        "inference_ms": 66.34
+      },
+      {
+        "sample_id": "sample_06",
+        "total_slots": 40,
+        "gt_accuracy": 100.0,
+        "inference_ms": 139.5
+      }
+    ]
+  }
+}

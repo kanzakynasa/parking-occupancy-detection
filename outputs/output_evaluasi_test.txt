@@ -1,0 +1,39 @@
+====================================================================
+EVALUASI INDEPENDEN TEST SET (PKLOT ROI-CROP PATCHES 64x64)
+====================================================================
+Total Patch Uji : 4000 (empty=2000, occupied=2000)
+Sumber Split    : test/ (1.242 citra full-frame PKLot, 70.684 anotasi ROI)
+
+=================== Custom CNN EVALUATION ===================
+Accuracy  : 0.9728 (97.28%)
+Precision : 0.9513
+Recall    : 0.9965
+F1-Score  : 0.9734
+ROC-AUC   : 0.9898
+CM        : {'tn': 1898, 'fp': 102, 'fn': 7, 'tp': 1993}
+
+              precision    recall  f1-score   support
+
+       empty     0.9963    0.9490    0.9721      2000
+    occupied     0.9513    0.9965    0.9734      2000
+
+    accuracy                         0.9728      4000
+   macro avg     0.9738    0.9728    0.9727      4000
+weighted avg     0.9738    0.9728    0.9727      4000
+
+=================== MobileNetV2 EVALUATION ===================
+Accuracy  : 0.9738 (97.38%)
+Precision : 0.9553
+Recall    : 0.9940
+F1-Score  : 0.9743
+ROC-AUC   : 0.9911
+CM        : {'tn': 1907, 'fp': 93, 'fn': 12, 'tp': 1988}
+
+              precision    recall  f1-score   support
+
+       empty     0.9937    0.9535    0.9732      2000
+    occupied     0.9553    0.9940    0.9743      2000
+
+    accuracy                         0.9738      4000
+   macro avg     0.9745    0.9738    0.9737      4000
+weighted avg     0.9745    0.9738    0.9737      4000
