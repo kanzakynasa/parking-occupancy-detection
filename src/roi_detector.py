@@ -163,8 +163,8 @@ def analyze_parking_frame(
     banner = np.zeros((banner_h, draw_img.shape[1], 3), dtype=np.uint8)
     banner[:] = (15, 23, 42)
     status_text = (
-        f"PARKING STATUS | Tersedia (Empty): {empty_count} | "
-        f"Terisi (Occupied): {occupied_count} | Total: {total_slots} ({occupancy_rate:.1f}% Terisi)"
+        f"PARKING STATUS | Available (Empty): {empty_count} | "
+        f"Occupied: {occupied_count} | Total: {total_slots} ({occupancy_rate:.1f}% Occupied)"
     )
     cv2.putText(
         banner,

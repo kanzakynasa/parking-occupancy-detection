@@ -1,7 +1,7 @@
 [
   {
     "id": "sample_01",
-    "title": "Kamera PKLot #1: Okupansi Sepi (0%)",
+    "title": "PKLot Camera #1: Low Occupancy (0%)",
     "original_file": "2012-09-12_06_36_36_jpg.rf.08869047c7e9f62f5ce9334546b52958.jpg",
     "file_name": "sample_01.jpg",
     "timestamp": "2012-09-12 06 36 36",
@@ -715,7 +715,7 @@
   },
   {
     "id": "sample_02",
-    "title": "Kamera PKLot #2: Okupansi Sepi (1%)",
+    "title": "PKLot Camera #2: Low Occupancy (1%)",
     "original_file": "2012-10-17_06_29_32_jpg.rf.69e19a64e8812f2313542bb66c2eb537.jpg",
     "file_name": "sample_02.jpg",
     "timestamp": "2012-10-17 06 29 32",
@@ -1429,7 +1429,7 @@
   },
   {
     "id": "sample_03",
-    "title": "Kamera PKLot #3: Okupansi Sepi (30%)",
+    "title": "PKLot Camera #3: Low Occupancy (30%)",
     "original_file": "2012-09-15_14_37_20_jpg.rf.55724bc9827fafd3cc5a804c51479939.jpg",
     "file_name": "sample_03.jpg",
     "timestamp": "2012-09-15 14 37 20",
@@ -2143,7 +2143,7 @@
   },
   {
     "id": "sample_04",
-    "title": "Kamera PKLot #4: Okupansi Padat (78%)",
+    "title": "PKLot Camera #4: High Occupancy (78%)",
     "original_file": "2012-09-20_17_29_43_jpg.rf.628570c262193307c079d1724bda9b9a.jpg",
     "file_name": "sample_04.jpg",
     "timestamp": "2012-09-20 17 29 43",
@@ -2857,7 +2857,7 @@
   },
   {
     "id": "sample_05",
-    "title": "Kamera PKLot #5: Okupansi Padat (96%)",
+    "title": "PKLot Camera #5: High Occupancy (96%)",
     "original_file": "2012-12-16_14_00_10_jpg.rf.2eb528cab15d2b3fda156869c2d66c47.jpg",
     "file_name": "sample_05.jpg",
     "timestamp": "2012-12-16 14 00 10",
@@ -3067,7 +3067,7 @@
   },
   {
     "id": "sample_06",
-    "title": "Kamera PKLot #6: Okupansi Padat (100%)",
+    "title": "PKLot Camera #6: High Occupancy (100%)",
     "original_file": "2013-04-16_10_20_04_jpg.rf.cf2eeba0fef298a616a157669246fabe.jpg",
     "file_name": "sample_06.jpg",
     "timestamp": "2013-04-16 10 20 04",

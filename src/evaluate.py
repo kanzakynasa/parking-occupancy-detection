@@ -153,7 +153,7 @@ def plot_roc_comparison(res_cnn: dict, res_mob: dict, out_path: Path) -> None:
     ax.set_ylim([0.0, 1.02])
     ax.set_xlabel("False Positive Rate")
     ax.set_ylabel("True Positive Rate")
-    ax.set_title("Perbandingan Kurva ROC - Custom CNN vs MobileNetV2", fontweight="bold")
+    ax.set_title("ROC Curve Comparison: Custom CNN vs MobileNetV2", fontweight="bold")
     ax.grid(True, linestyle=":", alpha=0.6)
     ax.legend(loc="lower right")
     plt.tight_layout()
@@ -173,7 +173,7 @@ def plot_error_analysis(
     wrong_idx = np.where(y_true != y_pred)[0]
     if len(wrong_idx) == 0:
         fig, ax = plt.subplots(figsize=(6, 2))
-        ax.text(0.5, 0.5, f"Tidak ada kesalahan prediksi pada {model_name}", ha="center", va="center")
+        ax.text(0.5, 0.5, f"No misclassified samples for {model_name}", ha="center", va="center")
         ax.axis("off")
         plt.savefig(out_path, dpi=220, bbox_inches="tight")
         plt.close(fig)
@@ -210,7 +210,7 @@ def plot_error_analysis(
         ax.set_title(f"[{err_type}] True: {t_lbl}\nPred: {p_lbl} ({conf * 100:.1f}%)", color="#b91c1c", fontsize=9.5)
         ax.axis("off")
 
-    fig.suptitle(f"Error Analysis ({model_name}) - Sampel ROI Salah Prediksi", fontweight="bold", y=1.02)
+    fig.suptitle(f"Error Analysis ({model_name}): Misclassified ROI Samples", fontweight="bold", y=1.02)
     plt.tight_layout(h_pad=1.6, w_pad=1.0)
     plt.savefig(out_path, dpi=220, bbox_inches="tight")
     plt.close(fig)
@@ -258,11 +258,11 @@ def curate_samples_and_roi_demo(
             gt_labels.append(CLASS_NAMES[CATEGORY_TO_LABEL[ann["category_id"]]])
 
         ts_label = img_info["file_name"][:19].replace("_", " ")
-        level = "Sepi" if occ_ratio < 0.35 else ("Sedang" if occ_ratio < 0.70 else "Padat")
+        level = "Low" if occ_ratio < 0.35 else ("Medium" if occ_ratio < 0.70 else "High")
         manifest.append(
             {
                 "id": f"sample_{idx:02d}",
-                "title": f"Kamera PKLot #{idx}: Okupansi {level} ({int(round(occ_ratio * 100))}%)",
+                "title": f"PKLot Camera #{idx}: {level} Occupancy ({int(round(occ_ratio * 100))}%)",
                 "original_file": img_info["file_name"],
                 "file_name": dst_name,
                 "timestamp": ts_label,
@@ -283,11 +283,11 @@ def curate_samples_and_roi_demo(
                 device=device,
                 ground_truths=gt_labels,
             )
-            demo_panels.append((f"Sampel #{idx} ({level}) | Akurasi Slot: {res['gt_accuracy']:.2f}%", res["annotated_image"]))
+            demo_panels.append((f"Sample #{idx} ({level} Occupancy) | Slot Accuracy: {res['gt_accuracy']:.2f}%", res["annotated_image"]))
 
     (samples_dir / "samples_manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
 
-    # Save 2-panel full-frame ROI demo figure for the UAS report
+    # Save 2-panel full-frame ROI demo figure
     selected_panels = demo_panels[:2]
     fig, axes = plt.subplots(1, len(selected_panels), figsize=(13, 6.2), dpi=220)
     axes_flat = np.atleast_1d(axes).ravel()
@@ -296,7 +296,7 @@ def curate_samples_and_roi_demo(
         ax.set_title(caption, fontweight="bold", fontsize=11)
         ax.axis("off")
     fig.suptitle(
-        f"Visualisasi Prototipe Deteksi Okupansi ROI Full-Frame ({best_model_name})",
+        f"Full-Frame ROI Occupancy Detection Prototype ({best_model_name})",
         fontweight="bold",
         fontsize=13,
         y=0.99,
@@ -385,7 +385,7 @@ def main() -> None:
 
     summary = {
         "test_set": {
-            "source_split": "test (1.242 citra full-frame, 70.684 anotasi ROI)",
+            "source_split": "test/ (1,242 full-frame CCTV images, 70,684 ROI annotations)",
             "evaluated_roi_patches": int(len(y_test)),
             "empty_patches": int((y_test == 0).sum()),
             "occupied_patches": int((y_test == 1).sum()),
@@ -400,10 +400,10 @@ def main() -> None:
     # Save readable text log
     lines = [
         "=" * 68,
-        "EVALUASI INDEPENDEN TEST SET (PKLOT ROI-CROP PATCHES 64x64)",
+        "INDEPENDENT TEST SET EVALUATION (PKLOT 64x64 ROI-CROP PATCHES)",
         "=" * 68,
-        f"Total Patch Uji : {len(y_test)} (empty={(y_test == 0).sum()}, occupied={(y_test == 1).sum()})",
-        f"Sumber Split    : test/ (1.242 citra full-frame PKLot, 70.684 anotasi ROI)",
+        f"Evaluated Patches : {len(y_test)} (empty={(y_test == 0).sum()}, occupied={(y_test == 1).sum()})",
+        "Source Split      : test/ (1,242 PKLot full-frame images, 70,684 ROI annotations)",
         "",
         "=================== Custom CNN EVALUATION ===================",
         f"Accuracy  : {res_cnn['metrics']['accuracy']:.4f} ({res_cnn['metrics']['accuracy'] * 100:.2f}%)",
@@ -425,7 +425,7 @@ def main() -> None:
         res_mob["metrics"]["classification_report"],
     ]
     report_txt = "\n".join(lines)
-    (args.outputs_dir / "output_evaluasi_test.txt").write_text(report_txt, encoding="utf-8")
+    (args.outputs_dir / "test_evaluation_report.txt").write_text(report_txt, encoding="utf-8")
     print(report_txt)
 
 

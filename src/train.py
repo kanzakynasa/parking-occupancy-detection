@@ -99,7 +99,7 @@ def train_one_model(
 
     total_time = time.time() - start_time
     print(
-        f"Selesai {model_label} dalam {int(total_time // 60)}m {int(total_time % 60)}s "
+        f"Completed {model_label} in {int(total_time // 60)}m {int(total_time % 60)}s "
         f"| Best Valid Acc: {best_val_acc:.4f} (Epoch {best_epoch})",
         flush=True,
     )
@@ -140,7 +140,7 @@ def main() -> None:
     cache_train = args.cache_dir / f"train_{args.train_samples}.npz" if args.cache_dir else None
     cache_valid = args.cache_dir / f"valid_{args.valid_samples}.npz" if args.cache_dir else None
 
-    print("Mengekstrak ROI patches dari anotasi COCO PKLot (train & valid)...", flush=True)
+    print("Extracting ROI patches from PKLot COCO annotations (train & valid)...", flush=True)
     t_ext = time.time()
     x_train, y_train, _ = extract_stratified_roi_patches(
         args.data_dir / "train", max_samples=args.train_samples, seed=args.seed, cache_path=cache_train
@@ -149,7 +149,7 @@ def main() -> None:
         args.data_dir / "valid", max_samples=args.valid_samples, seed=args.seed + 1, cache_path=cache_valid
     )
     print(
-        f"Ekstraksi selesai dalam {time.time() - t_ext:.1f}s | "
+        f"Extraction finished in {time.time() - t_ext:.1f}s | "
         f"Train: {len(y_train)} (empty={int((y_train == 0).sum())}, occ={int((y_train == 1).sum())}) | "
         f"Valid: {len(y_valid)} (empty={int((y_valid == 0).sum())}, occ={int((y_valid == 1).sum())})",
         flush=True,
@@ -182,7 +182,7 @@ def main() -> None:
     )
     cnn_ckpt = args.models_dir / "best_custom_cnn.pth"
     torch.save(model_cnn.state_dict(), cnn_ckpt)
-    print(f"Disimpan: {cnn_ckpt}", flush=True)
+    print(f"Saved checkpoint: {cnn_ckpt}", flush=True)
 
     # 2. MobileNetV2 (Transfer Learning)
     model_mob = build_mobilenet_v2(pretrained=True, num_classes=2).to(device)
@@ -199,7 +199,7 @@ def main() -> None:
     )
     mob_ckpt = args.models_dir / "best_mobilenet_parking.pth"
     torch.save(model_mob.state_dict(), mob_ckpt)
-    print(f"Disimpan: {mob_ckpt}", flush=True)
+    print(f"Saved checkpoint: {mob_ckpt}", flush=True)
 
     summary = {
         "config": {
@@ -219,7 +219,7 @@ def main() -> None:
     }
     hist_path = args.outputs_dir / "training_history.json"
     hist_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
-    print(f"\nRiwayat pelatihan disimpan di: {hist_path}", flush=True)
+    print(f"\nTraining history saved to: {hist_path}", flush=True)
 
 
 if __name__ == "__main__":

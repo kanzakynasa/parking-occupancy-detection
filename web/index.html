@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="id" data-theme="dark">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Deteksi Okupansi Slot Parkir (Hybrid ROI + CNN)</title>
+  <title>Parking Occupancy Detection (Hybrid ROI + CNN)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -87,18 +87,6 @@
     :focus-visible {
       outline: 2px solid var(--accent);
       outline-offset: 2px;
-    }
-
-    .sr-only {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      padding: 0;
-      margin: -1px;
-      overflow: hidden;
-      clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-      border: 0;
     }
 
     .mono {
@@ -226,7 +214,6 @@
       color: var(--text-secondary);
     }
 
-    /* Signature detail: quiet live status dot */
     .live-dot {
       width: 8px;
       height: 8px;
@@ -236,13 +223,8 @@
       flex-shrink: 0;
     }
 
-    .live-dot.busy {
-      background-color: var(--accent);
-    }
-
-    .live-dot.err {
-      background-color: var(--sem-occupied);
-    }
+    .live-dot.busy { background-color: var(--accent); }
+    .live-dot.err { background-color: var(--sem-occupied); }
 
     .icon-btn {
       display: inline-flex;
@@ -276,15 +258,10 @@
       padding: 24px;
     }
 
-    .tab-panel {
-      display: none;
-    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
 
-    .tab-panel.active {
-      display: block;
-    }
-
-    /* Demo Workspace Grid: 280px control rail + fluid canvas workspace */
+    /* Workspace: 280px control rail + fluid canvas workspace */
     .workspace {
       display: grid;
       grid-template-columns: 280px minmax(0, 1fr);
@@ -321,13 +298,8 @@
       margin: 0 0 12px 0;
     }
 
-    .field {
-      margin-bottom: 12px;
-    }
-
-    .field:last-child {
-      margin-bottom: 0;
-    }
+    .field { margin-bottom: 12px; }
+    .field:last-child { margin-bottom: 0; }
 
     .field-label {
       display: flex;
@@ -367,10 +339,7 @@
       transition: color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
     }
 
-    .seg-btn:hover {
-      color: var(--text-primary);
-    }
-
+    .seg-btn:hover { color: var(--text-primary); }
     .seg-btn[aria-pressed="true"] {
       background-color: var(--bg-raised);
       border-color: var(--border-strong);
@@ -393,9 +362,7 @@
     }
 
     select:hover,
-    input[type="file"]:hover {
-      border-color: var(--text-muted);
-    }
+    input[type="file"]:hover { border-color: var(--text-muted); }
 
     input[type="range"] {
       width: 100%;
@@ -420,11 +387,9 @@
       gap: 8px;
     }
 
-    .meta-note-row + .meta-note-row {
-      margin-top: 4px;
-    }
+    .meta-note-row + .meta-note-row { margin-top: 4px; }
 
-    /* Buttons: 44px tap targets, nested 8px radius, quiet craft */
+    /* Buttons */
     .btn {
       width: 100%;
       min-height: 44px;
@@ -442,23 +407,15 @@
       transition: color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), transform var(--dur-fast) var(--ease);
     }
 
-    .btn:active:not(:disabled) {
-      transform: scale(0.98);
-    }
-
-    .btn:disabled {
-      opacity: 0.48;
-      cursor: not-allowed;
-    }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.48; cursor: not-allowed; }
 
     .btn-primary {
       background-color: var(--btn-primary-bg);
       color: var(--btn-primary-fg);
     }
 
-    .btn-primary:hover:not(:disabled) {
-      background-color: var(--btn-primary-hover);
-    }
+    .btn-primary:hover:not(:disabled) { background-color: var(--btn-primary-hover); }
 
     .btn-secondary {
       background-color: var(--bg-raised);
@@ -467,9 +424,7 @@
       box-shadow: var(--inset-top);
     }
 
-    .btn-secondary:hover:not(:disabled) {
-      background-color: var(--bg-hover);
-    }
+    .btn-secondary:hover:not(:disabled) { background-color: var(--bg-hover); }
 
     .btn-ghost {
       background-color: transparent;
@@ -485,24 +440,9 @@
       background-color: var(--bg-raised);
     }
 
-    .btn-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .btn-pair {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 8px;
-    }
-
-    .btn-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .btn-stack { display: flex; flex-direction: column; gap: 8px; }
+    .btn-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+    .btn-label { display: inline-flex; align-items: center; gap: 8px; }
 
     kbd {
       font-family: var(--font-mono);
@@ -514,27 +454,11 @@
       opacity: 0.55;
     }
 
-    .shortcut-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      font-size: 12px;
-      color: var(--text-muted);
-    }
+    .shortcut-list { display: flex; flex-direction: column; gap: 8px; font-size: 12px; color: var(--text-muted); }
+    .shortcut-row { display: flex; justify-content: space-between; align-items: center; }
 
-    .shortcut-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    /* Right Workspace: Varied Rhythm (Asymmetric Telemetry Bar -> Focal CCTV Canvas -> Slot Grid) */
-    .main-col {
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
-      min-width: 0;
-    }
+    /* Right Workspace */
+    .main-col { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
 
     .telemetry-strip {
       display: grid;
@@ -572,18 +496,9 @@
       color: var(--text-primary);
     }
 
-    .stat-foot {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
+    .stat-foot { font-size: 12px; color: var(--text-muted); }
 
-    .stat-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 2px;
-      display: inline-block;
-    }
-
+    .stat-dot { width: 8px; height: 8px; border-radius: 2px; display: inline-block; }
     .stat-dot.empty { background-color: var(--sem-empty); }
     .stat-dot.occupied { background-color: var(--sem-occupied); }
     .stat-dot.accent { background-color: var(--accent); }
@@ -597,18 +512,9 @@
       display: flex;
     }
 
-    .occ-bar-fill-occ {
-      background-color: var(--sem-occupied);
-      height: 100%;
-      transition: transform var(--dur-med) var(--ease);
-    }
+    .occ-bar-fill-occ { background-color: var(--sem-occupied); height: 100%; }
+    .occ-bar-fill-empty { background-color: var(--sem-empty); height: 100%; }
 
-    .occ-bar-fill-empty {
-      background-color: var(--sem-empty);
-      height: 100%;
-    }
-
-    /* Inline Feedback States (R-27: Loading, Error, Empty) */
     .alert-banner {
       display: none;
       align-items: center;
@@ -622,14 +528,10 @@
       font-size: 13px;
     }
 
-    .alert-banner.visible {
-      display: flex;
-    }
+    .alert-banner.visible { display: flex; }
 
     /* Focal CCTV Stage */
-    .stage-panel {
-      padding: 20px;
-    }
+    .stage-panel { padding: 20px; }
 
     .stage-header {
       display: flex;
@@ -640,18 +542,8 @@
       margin-bottom: 16px;
     }
 
-    .stage-title {
-      font-size: 15px;
-      font-weight: 500;
-      margin: 0;
-      color: var(--text-primary);
-    }
-
-    .stage-subtitle {
-      font-size: 12px;
-      color: var(--text-muted);
-      margin: 4px 0 0 0;
-    }
+    .stage-title { font-size: 15px; font-weight: 500; margin: 0; color: var(--text-primary); }
+    .stage-subtitle { font-size: 12px; color: var(--text-muted); margin: 4px 0 0 0; }
 
     .legend {
       display: flex;
@@ -662,11 +554,7 @@
       color: var(--text-secondary);
     }
 
-    .legend-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
+    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
 
     .stage-frame {
       position: relative;
@@ -680,15 +568,8 @@
     }
 
     .stage-frame canvas,
-    .stage-frame img {
-      max-width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    .stage-frame canvas {
-      cursor: crosshair;
-    }
+    .stage-frame img { max-width: 100%; height: auto; display: block; }
+    .stage-frame canvas { cursor: crosshair; }
 
     .stage-empty {
       padding: 32px 24px;
@@ -697,18 +578,8 @@
       color: var(--text-secondary);
     }
 
-    .stage-empty h3 {
-      margin: 12px 0 4px 0;
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--text-primary);
-    }
-
-    .stage-empty p {
-      margin: 0;
-      font-size: 13px;
-      color: var(--text-muted);
-    }
+    .stage-empty h3 { margin: 12px 0 4px 0; font-size: 14px; font-weight: 500; color: var(--text-primary); }
+    .stage-empty p { margin: 0; font-size: 13px; color: var(--text-muted); }
 
     .stage-loading {
       position: absolute;
@@ -719,13 +590,8 @@
       z-index: 5;
     }
 
-    [data-theme="light"] .stage-loading {
-      background-color: rgba(250, 250, 250, 0.78);
-    }
-
-    .stage-loading.visible {
-      display: grid;
-    }
+    [data-theme="light"] .stage-loading { background-color: rgba(250, 250, 250, 0.78); }
+    .stage-loading.visible { display: grid; }
 
     .loading-card {
       background-color: var(--bg-card);
@@ -748,63 +614,17 @@
       animation: spin 700ms linear infinite;
     }
 
-    @keyframes spin {
-      to { transform: rotate(360deg); }
-    }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
-    /* Comparison Split */
-    .compare-wrap {
-      margin-top: 20px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-    }
+    .compare-wrap { margin-top: 20px; padding-top: 20px; border-top: 1px solid var(--border); }
+    .compare-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 12px; }
+    .compare-card { background-color: var(--bg-deep); border: 1px solid var(--border); border-radius: var(--radius-ctrl); padding: 12px; }
+    .compare-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 8px; font-size: 13px; font-weight: 500; }
+    .compare-meta { font-size: 12px; color: var(--text-secondary); margin-bottom: 12px; }
+    .compare-card img { width: 100%; border-radius: 4px; display: block; }
 
-    .compare-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      margin-top: 12px;
-    }
-
-    .compare-card {
-      background-color: var(--bg-deep);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-ctrl);
-      padding: 12px;
-    }
-
-    .compare-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      gap: 8px;
-      margin-bottom: 8px;
-      font-size: 13px;
-      font-weight: 500;
-    }
-
-    .compare-meta {
-      font-size: 12px;
-      color: var(--text-secondary);
-      margin-bottom: 12px;
-    }
-
-    .compare-card img {
-      width: 100%;
-      border-radius: 4px;
-      display: block;
-    }
-
-    /* Slot Patch Grid */
-    .slots-panel {
-      padding: 20px;
-    }
-
-    .filter-row {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .slots-panel { padding: 20px; }
+    .filter-row { display: flex; gap: 8px; flex-wrap: wrap; }
 
     .filter-btn {
       min-height: 36px;
@@ -820,16 +640,8 @@
       transition: color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease);
     }
 
-    .filter-btn:hover {
-      color: var(--text-primary);
-      background-color: var(--bg-raised);
-    }
-
-    .filter-btn[aria-pressed="true"] {
-      color: var(--text-primary);
-      background-color: var(--bg-raised);
-      border-color: var(--border-strong);
-    }
+    .filter-btn:hover { color: var(--text-primary); background-color: var(--bg-raised); }
+    .filter-btn[aria-pressed="true"] { color: var(--text-primary); background-color: var(--bg-raised); border-color: var(--border-strong); }
 
     .slots-grid {
       display: grid;
@@ -852,117 +664,29 @@
       gap: 6px;
     }
 
-    .slot-item.mismatch {
-      border-color: var(--sem-occupied);
-    }
-
-    .slot-top {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 11px;
-      color: var(--text-secondary);
-    }
-
-    .slot-item img {
-      width: 64px;
-      height: 64px;
-      border-radius: 4px;
-      object-fit: cover;
-      display: block;
-    }
-
-    .slot-status {
-      font-size: 12px;
-      font-weight: 500;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-
+    .slot-item.mismatch { border-color: var(--sem-occupied); }
+    .slot-top { width: 100%; display: flex; justify-content: space-between; align-items: center; font-size: 11px; color: var(--text-secondary); }
+    .slot-item img { width: 64px; height: 64px; border-radius: 4px; object-fit: cover; display: block; }
+    .slot-status { font-size: 12px; font-weight: 500; display: inline-flex; align-items: center; gap: 6px; }
     .slot-status.empty { color: var(--sem-empty); }
     .slot-status.occupied { color: var(--sem-occupied); }
+    .slot-gt { font-size: 11px; color: var(--text-muted); }
 
-    .slot-gt {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
+    /* Tab 2: Evaluation */
+    .eval-stack { display: flex; flex-direction: column; gap: 24px; }
+    .table-wrap { overflow-x: auto; margin-top: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 12px 16px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { font-weight: 500; color: var(--text-secondary); background-color: var(--bg-deep); }
+    td.num, th.num { text-align: right; font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    tbody tr { transition: background-color var(--dur-fast) var(--ease); }
+    tbody tr:hover { background-color: var(--bg-raised); }
 
-    /* Tab 2: Evaluation Layout (Varied Rhythm: Table + Full-width main chart + 2-col grid) */
-    .eval-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 24px;
-    }
-
-    .table-wrap {
-      overflow-x: auto;
-      margin-top: 12px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-
-    th, td {
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--border);
-      text-align: left;
-    }
-
-    th {
-      font-weight: 500;
-      color: var(--text-secondary);
-      background-color: var(--bg-deep);
-    }
-
-    td.num, th.num {
-      text-align: right;
-      font-family: var(--font-mono);
-      font-variant-numeric: tabular-nums;
-    }
-
-    tbody tr {
-      transition: background-color var(--dur-fast) var(--ease);
-    }
-
-    tbody tr:hover {
-      background-color: var(--bg-raised);
-    }
-
-    .vis-primary {
-      padding: 20px;
-    }
-
-    .vis-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-    }
-
-    .vis-card {
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .vis-card-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    .vis-card h3 {
-      margin: 0;
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--text-primary);
-    }
+    .vis-primary { padding: 20px; }
+    .vis-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .vis-card { padding: 20px; display: flex; flex-direction: column; gap: 12px; }
+    .vis-card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .vis-card h3 { margin: 0; font-size: 14px; font-weight: 500; color: var(--text-primary); }
 
     .vis-btn {
       background: transparent;
@@ -976,18 +700,10 @@
       transition: border-color var(--dur-fast) var(--ease);
     }
 
-    .vis-btn:hover {
-      border-color: var(--border-strong);
-    }
+    .vis-btn:hover { border-color: var(--border-strong); }
+    .vis-btn img { width: 100%; height: auto; display: block; background-color: #ffffff; }
 
-    .vis-btn img {
-      width: 100%;
-      height: auto;
-      display: block;
-      background-color: #ffffff;
-    }
-
-    /* Accessible Lightbox Modal (Escape to close) */
+    /* Lightbox Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -998,9 +714,7 @@
       z-index: 50;
     }
 
-    .modal-backdrop.open {
-      display: grid;
-    }
+    .modal-backdrop.open { display: grid; }
 
     .modal-dialog {
       background-color: var(--bg-card);
@@ -1023,50 +737,22 @@
       gap: 12px;
     }
 
-    .modal-body {
-      padding: 16px;
-      overflow: auto;
-      background-color: #ffffff;
-    }
+    .modal-body { padding: 16px; overflow: auto; background-color: #ffffff; }
+    .modal-body img { width: 100%; height: auto; display: block; }
 
-    .modal-body img {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    /* Responsive Breakpoints (R-03) */
     @media (max-width: 1024px) {
-      .workspace {
-        grid-template-columns: minmax(0, 1fr);
-      }
-      .telemetry-strip {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-      .vis-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
+      .workspace { grid-template-columns: minmax(0, 1fr); }
+      .telemetry-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .vis-grid { grid-template-columns: minmax(0, 1fr); }
     }
 
     @media (max-width: 640px) {
-      .topbar-inner {
-        padding: 12px 16px;
-      }
-      .shell {
-        padding: 16px;
-      }
-      .telemetry-strip {
-        grid-template-columns: minmax(0, 1fr);
-      }
-      .compare-grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-      .nav-tab {
-        min-height: 44px;
-      }
-      .meta-note-row {
-        flex-wrap: wrap;
-      }
+      .topbar-inner { padding: 12px 16px; }
+      .shell { padding: 16px; }
+      .telemetry-strip { grid-template-columns: minmax(0, 1fr); }
+      .compare-grid { grid-template-columns: minmax(0, 1fr); }
+      .nav-tab { min-height: 44px; }
+      .meta-note-row { flex-wrap: wrap; }
     }
   </style>
 </head>
@@ -1083,49 +769,48 @@
           </svg>
         </div>
         <div>
-          <h1 class="brand-title">Deteksi Okupansi Parkir</h1>
-          <p class="brand-sub">Hybrid OpenCV ROI dan CNN pada PKLot Dataset</p>
+          <h1 class="brand-title">Parking Occupancy Detection</h1>
+          <p class="brand-sub">Hybrid OpenCV ROI and CNN on PKLot Dataset</p>
         </div>
       </div>
 
-      <nav class="topbar-nav" role="tablist" aria-label="Navigasi utama">
+      <nav class="topbar-nav" role="tablist" aria-label="Main navigation">
         <button class="nav-tab" role="tab" id="tabBtnDemo" aria-selected="true" aria-controls="panel-demo" data-tab="demo" type="button">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="14" rx="2" /><line x1="8" y1="21" x2="16" y2="21" /><line x1="12" y1="17" x2="12" y2="21" /></svg>
-          Demo ROI
+          ROI demo
         </button>
         <button class="nav-tab" role="tab" id="tabBtnEval" aria-selected="false" aria-controls="panel-eval" data-tab="eval" type="button">
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="4" y1="19" x2="20" y2="19" /><polyline points="5 15 10 10 14 13 19 6" /></svg>
-          Evaluasi model
+          Model evaluation
         </button>
       </nav>
 
       <div class="topbar-meta">
         <div class="status-meta" aria-live="polite">
           <span class="live-dot" id="statusDot"></span>
-          <span class="mono" id="deviceLabel">Memuat</span>
+          <span class="mono" id="deviceLabel">Loading</span>
         </div>
-        <button class="icon-btn" id="btnTheme" type="button" aria-label="Ganti tema tampilan" title="Ganti mode terang atau gelap">
+        <button class="icon-btn" id="btnTheme" type="button" aria-label="Toggle color theme" title="Switch light or dark theme">
           <svg class="icon" id="themeIconSun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" /><line x1="12" y1="2" x2="12" y2="4" /><line x1="12" y1="20" x2="12" y2="22" /><line x1="4.93" y1="4.93" x2="6.34" y2="6.34" /><line x1="17.66" y1="17.66" x2="19.07" y2="19.07" /><line x1="2" y1="12" x2="4" y2="12" /><line x1="20" y1="12" x2="22" y2="12" /><line x1="4.93" y1="19.07" x2="6.34" y2="17.66" /><line x1="17.66" y1="6.34" x2="19.07" y2="4.93" /></svg>
           <svg class="icon" id="themeIconMoon" viewBox="0 0 24 24" aria-hidden="true" style="display:none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" /></svg>
-          <span id="themeText">Terang</span>
+          <span id="themeText">Light</span>
         </button>
       </div>
     </div>
   </header>
 
   <main class="shell">
-    <!-- TAB 1: DEMO ROI -->
+    <!-- TAB 1: ROI DEMO -->
     <section id="panel-demo" class="tab-panel active" role="tabpanel" aria-labelledby="tabBtnDemo">
       <div class="workspace">
-        <!-- Left Control Rail -->
-        <aside class="rail" aria-label="Panel konfigurasi deteksi">
+        <aside class="rail" aria-label="Detection controls">
           <div class="rail-section">
-            <h2 class="section-label">Sumber citra kamera</h2>
+            <h2 class="section-label">Camera image source</h2>
             <div class="field">
-              <div class="segmented" role="group" aria-label="Pilih sumber citra">
+              <div class="segmented" role="group" aria-label="Choose image source">
                 <button class="seg-btn" id="btnModeSample" type="button" aria-pressed="true">
                   <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><circle cx="12" cy="12" r="3" /></svg>
-                  Sampel CCTV
+                  CCTV sample
                 </button>
                 <button class="seg-btn" id="btnModeUpload" type="button" aria-pressed="false">
                   <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="17 8 12 3 7 8" /><line x1="12" y1="3" x2="12" y2="15" /></svg>
@@ -1136,44 +821,44 @@
 
             <div id="sampleControls" class="field">
               <label class="field-label" for="sampleSelect">
-                <span>Pilih frame PKLot</span>
-                <span class="mono" id="sampleSlotsBadge">0 slot</span>
+                <span>Select PKLot frame</span>
+                <span class="mono" id="sampleSlotsBadge">0 slots</span>
               </label>
               <select id="sampleSelect"></select>
               <div class="meta-note" id="sampleInfo">
-                <div class="meta-note-row"><span>Resolusi</span><span class="mono" id="sampleRes">-</span></div>
-                <div class="meta-note-row"><span>Waktu rekam</span><span class="mono" id="sampleTime">-</span></div>
+                <div class="meta-note-row"><span>Resolution</span><span class="mono" id="sampleRes">-</span></div>
+                <div class="meta-note-row"><span>Captured</span><span class="mono" id="sampleTime">-</span></div>
               </div>
             </div>
 
             <div id="uploadControls" class="field" hidden>
               <label class="field-label" for="fileInput">
-                <span>Unggah foto parkir</span>
-                <span class="mono" id="roiCountLabel">0 ROI</span>
+                <span>Upload parking photo</span>
+                <span class="mono" id="roiCountLabel">0 ROIs</span>
               </label>
               <input type="file" id="fileInput" accept="image/*" />
               <div class="meta-note">
-                Klik dan tarik pada kanvas untuk menggambar kotak ROI setiap slot parkir.
+                Click and drag across the canvas to draw an ROI box for each parking stall.
               </div>
               <div class="btn-pair">
-                <button class="btn btn-ghost" id="btnUndoRoi" type="button">Hapus terakhir</button>
-                <button class="btn btn-ghost" id="btnClearRoi" type="button">Bersihkan</button>
+                <button class="btn btn-ghost" id="btnUndoRoi" type="button">Undo last</button>
+                <button class="btn btn-ghost" id="btnClearRoi" type="button">Clear all</button>
               </div>
             </div>
           </div>
 
           <div class="rail-section">
-            <h2 class="section-label">Model klasifikasi</h2>
+            <h2 class="section-label">Classification model</h2>
             <div class="field">
-              <label class="field-label" for="modelSelect"><span>Arsitektur</span></label>
+              <label class="field-label" for="modelSelect"><span>Architecture</span></label>
               <select id="modelSelect">
                 <option value="mobilenetv2">MobileNetV2 (Transfer Learning)</option>
-                <option value="custom_cnn">Custom CNN (Baseline 3 Blok)</option>
+                <option value="custom_cnn">Custom CNN (3-Block Baseline)</option>
               </select>
             </div>
             <div class="field">
               <label class="field-label" for="thresholdRange">
-                <span>Ambang probabilitas occupied</span>
+                <span>Occupied probability threshold</span>
                 <span class="mono" id="thresholdVal">0.50</span>
               </label>
               <input type="range" id="thresholdRange" min="0.10" max="0.90" step="0.05" value="0.50" />
@@ -1181,19 +866,19 @@
           </div>
 
           <div class="rail-section">
-            <h2 class="section-label">Eksekusi inferensi</h2>
+            <h2 class="section-label">Run inference</h2>
             <div class="btn-stack">
               <button class="btn btn-primary" id="btnDetect" type="button">
                 <span class="btn-label">
                   <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4" /></svg>
-                  Jalankan deteksi
+                  Run detection
                 </span>
                 <kbd>R</kbd>
               </button>
               <button class="btn btn-secondary" id="btnCompare" type="button">
                 <span class="btn-label">
                   <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="7" height="16" rx="1" /><rect x="14" y="4" width="7" height="16" rx="1" /></svg>
-                  Bandingkan model
+                  Compare models
                 </span>
                 <kbd>C</kbd>
               </button>
@@ -1201,78 +886,74 @@
           </div>
 
           <div class="rail-section">
-            <h2 class="section-label">Pintasan papan ketik</h2>
+            <h2 class="section-label">Keyboard shortcuts</h2>
             <div class="shortcut-list">
-              <div class="shortcut-row"><span>Jalankan deteksi</span><kbd>R</kbd></div>
-              <div class="shortcut-row"><span>Bandingkan 2 model</span><kbd>C</kbd></div>
-              <div class="shortcut-row"><span>Batalkan ROI terakhir</span><kbd>Z</kbd></div>
-              <div class="shortcut-row"><span>Tutup pratinjau grafik</span><kbd>Esc</kbd></div>
+              <div class="shortcut-row"><span>Run detection</span><kbd>R</kbd></div>
+              <div class="shortcut-row"><span>Compare 2 models</span><kbd>C</kbd></div>
+              <div class="shortcut-row"><span>Undo last ROI</span><kbd>Z</kbd></div>
+              <div class="shortcut-row"><span>Close chart modal</span><kbd>Esc</kbd></div>
             </div>
           </div>
         </aside>
 
-        <!-- Right Main Workspace -->
         <div class="main-col">
-          <!-- Error State Banner (R-27) -->
           <div class="alert-banner" id="errorBanner" role="alert">
             <span id="errorMessage"></span>
-            <button class="btn btn-ghost" id="btnDismissError" type="button" style="width:auto; min-height:32px;">Tutup</button>
+            <button class="btn btn-ghost" id="btnDismissError" type="button" style="width:auto; min-height:32px;">Dismiss</button>
           </div>
 
-          <!-- Asymmetric Telemetry Strip -->
-          <div class="telemetry-strip" aria-label="Ringkasan status okupansi">
+          <div class="telemetry-strip" aria-label="Occupancy telemetry summary">
             <div class="stat-box">
               <div class="stat-head">
-                <span>Tingkat okupansi</span>
-                <span class="mono" id="kpiTotal">0 slot</span>
+                <span>Occupancy rate</span>
+                <span class="mono" id="kpiTotal">0 slots</span>
               </div>
               <div class="stat-value" id="kpiRate">-</div>
               <div class="occ-bar" aria-hidden="true">
                 <div class="occ-bar-fill-occ" id="occBarOcc" style="width:0%"></div>
                 <div class="occ-bar-fill-empty" id="occBarEmpty" style="width:0%"></div>
               </div>
-              <div class="stat-foot" id="kpiGtAcc">Menunggu inferensi</div>
+              <div class="stat-foot" id="kpiGtAcc">Awaiting inference</div>
             </div>
 
             <div class="stat-box">
               <div class="stat-head">
-                <span>Slot tersedia</span>
+                <span>Available slots</span>
                 <span class="stat-dot empty" aria-hidden="true"></span>
               </div>
               <div class="stat-value" id="kpiEmpty">-</div>
-              <div class="stat-foot">Status empty</div>
+              <div class="stat-foot">Empty status</div>
             </div>
 
             <div class="stat-box">
               <div class="stat-head">
-                <span>Slot terisi</span>
+                <span>Occupied slots</span>
                 <span class="stat-dot occupied" aria-hidden="true"></span>
               </div>
               <div class="stat-value" id="kpiOccupied">-</div>
-              <div class="stat-foot">Status occupied</div>
+              <div class="stat-foot">Occupied status</div>
             </div>
 
             <div class="stat-box">
               <div class="stat-head">
-                <span>Waktu inferensi</span>
+                <span>Inference time</span>
                 <span class="stat-dot accent" aria-hidden="true"></span>
               </div>
               <div class="stat-value" id="kpiTime">-</div>
-              <div class="stat-foot" id="kpiModelName">Belum dijalankan</div>
+              <div class="stat-foot" id="kpiModelName">Not run yet</div>
             </div>
           </div>
 
-          <!-- Focal CCTV Canvas Card -->
-          <section class="panel stage-panel" aria-label="Kanvas kamera parkir">
+          <section class="panel stage-panel" aria-label="Parking lot camera canvas">
             <div class="stage-header">
               <div>
-                <h2 class="stage-title" id="stageTitle">Pratinjau kamera parkir dan koordinat ROI</h2>
-                <p class="stage-subtitle" id="stageSubtitle">Pilih sampel PKLot atau unggah foto untuk menjalankan klasifikasi slot</p>
+                <h2 class="stage-title" id="stageTitle">Camera preview and ROI coordinates</h2>
+                <p class="stage-subtitle" id="stageSubtitle">Select a PKLot frame or upload an image to classify stalls</p>
               </div>
-              <div class="legend" aria-label="Legenda warna kotak">
-                <span class="legend-item"><span class="stat-dot empty"></span>Kosong</span>
-                <span class="legend-item"><span class="stat-dot occupied"></span>Terisi</span>
-                <span class="legend-item"><span class="stat-dot accent"></span>ROI aktif</span>
+              <div class="legend" aria-label="Bounding box legend">
+                <span class="legend-item"><span class="stat-dot empty"></span>Empty</span>
+                <span class="legend-item"><span class="stat-dot occupied"></span>Occupied</span>
+                <span class="legend-item"><span class="stat-dot accent"></span>Active ROI</span>
               </div>
             </div>
 
@@ -1280,25 +961,25 @@
               <div class="stage-loading" id="stageLoading" aria-live="polite">
                 <div class="loading-card">
                   <span class="spinner" aria-hidden="true"></span>
-                  <span id="loadingText">Memproses potongan ROI...</span>
+                  <span id="loadingText">Processing ROI patches...</span>
                 </div>
               </div>
 
               <div class="stage-empty" id="stageEmpty" hidden>
                 <svg class="icon" viewBox="0 0 24 24" style="width:24px; height:24px; margin:0 auto;" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><circle cx="12" cy="12" r="3" /></svg>
-                <h3>Belum ada foto yang diunggah</h3>
-                <p>Pilih berkas foto area parkir pada panel kiri, lalu tarik mouse di atas gambar untuk menandai area tiap slot.</p>
+                <h3>No parking image uploaded</h3>
+                <p>Choose an image file in the left panel, then click and drag across the image to mark individual parking stalls.</p>
               </div>
 
               <canvas id="roiCanvas"></canvas>
-              <img id="resultImg" hidden alt="Hasil anotasi okupansi slot parkir" />
+              <img id="resultImg" hidden alt="Annotated parking occupancy detection output" />
             </div>
 
             <div class="compare-wrap" id="compareSection" hidden>
               <div class="stage-header" style="margin-bottom:0;">
                 <div>
-                  <h3 class="stage-title">Perbandingan berdampingan</h3>
-                  <p class="stage-subtitle">Evaluasi langsung Custom CNN vs MobileNetV2 pada frame dan ROI yang sama</p>
+                  <h3 class="stage-title">Side-by-side model comparison</h3>
+                  <p class="stage-subtitle">Live Custom CNN vs MobileNetV2 predictions on identical ROI coordinates</p>
                 </div>
               </div>
               <div class="compare-grid">
@@ -1308,7 +989,7 @@
                     <span class="mono" id="cmpCnnTime">-</span>
                   </div>
                   <div class="compare-meta mono" id="cmpCnnMeta">-</div>
-                  <img id="cmpCnnImg" alt="Hasil deteksi Custom CNN" />
+                  <img id="cmpCnnImg" alt="Custom CNN detection output" />
                 </div>
                 <div class="compare-card">
                   <div class="compare-head">
@@ -1316,29 +997,28 @@
                     <span class="mono" id="cmpMobTime">-</span>
                   </div>
                   <div class="compare-meta mono" id="cmpMobMeta">-</div>
-                  <img id="cmpMobImg" alt="Hasil deteksi MobileNetV2" />
+                  <img id="cmpMobImg" alt="MobileNetV2 detection output" />
                 </div>
               </div>
             </div>
           </section>
 
-          <!-- Slot Patch Inspection -->
-          <section class="panel slots-panel" id="slotsSection" aria-label="Detail potongan ROI per slot">
+          <section class="panel slots-panel" id="slotsSection" aria-label="Per-slot ROI patch inspection">
             <div class="stage-header" style="margin-bottom:0;">
               <div>
-                <h2 class="stage-title">Inspeksi potongan ROI 64x64</h2>
-                <p class="stage-subtitle" id="slotsSummary">Jalankan deteksi untuk menampilkan hasil klasifikasi setiap slot</p>
+                <h2 class="stage-title">64x64 ROI patch inspection</h2>
+                <p class="stage-subtitle" id="slotsSummary">Run detection to inspect individual cropped parking stalls</p>
               </div>
-              <div class="filter-row" role="group" aria-label="Filter status slot">
-                <button class="filter-btn" data-filter="all" aria-pressed="true" type="button">Semua</button>
-                <button class="filter-btn" data-filter="empty" aria-pressed="false" type="button">Kosong</button>
-                <button class="filter-btn" data-filter="occupied" aria-pressed="false" type="button">Terisi</button>
-                <button class="filter-btn" data-filter="mismatch" aria-pressed="false" type="button">Salah prediksi</button>
+              <div class="filter-row" role="group" aria-label="Filter slot predictions">
+                <button class="filter-btn" data-filter="all" aria-pressed="true" type="button">All</button>
+                <button class="filter-btn" data-filter="empty" aria-pressed="false" type="button">Empty</button>
+                <button class="filter-btn" data-filter="occupied" aria-pressed="false" type="button">Occupied</button>
+                <button class="filter-btn" data-filter="mismatch" aria-pressed="false" type="button">Mismatches</button>
               </div>
             </div>
 
             <div class="stage-empty" id="slotsEmpty" style="margin:12px auto 0;">
-              <p>Belum ada hasil potongan ROI. Tekan tombol Jalankan deteksi atau tombol R pada papan ketik.</p>
+              <p>No ROI predictions yet. Click Run detection or press R on your keyboard.</p>
             </div>
             <div class="slots-grid" id="slotsGrid" hidden></div>
           </section>
@@ -1346,17 +1026,17 @@
       </div>
     </section>
 
-    <!-- TAB 2: EVALUATION & VISUALIZATIONS -->
+    <!-- TAB 2: MODEL EVALUATION -->
     <section id="panel-eval" class="tab-panel" role="tabpanel" aria-labelledby="tabBtnEval">
       <div class="eval-stack">
         <div class="panel" style="padding:20px;">
-          <h2 class="stage-title">Ringkasan evaluasi independen pada test set PKLot</h2>
-          <p class="stage-subtitle" id="evalMeta">Memuat ringkasan metrik...</p>
+          <h2 class="stage-title">Independent PKLot test set evaluation</h2>
+          <p class="stage-subtitle" id="evalMeta">Loading metrics summary...</p>
           <div class="table-wrap">
             <table>
               <thead>
                 <tr>
-                  <th>Metrik evaluasi</th>
+                  <th>Evaluation metric</th>
                   <th class="num">Custom CNN (Baseline)</th>
                   <th class="num">MobileNetV2 (Transfer Learning)</th>
                 </tr>
@@ -1368,11 +1048,11 @@
 
         <div class="panel vis-primary" id="visPrimaryCard" hidden>
           <div class="vis-card-head" style="margin-bottom:12px;">
-            <h3 class="stage-title" id="visPrimaryTitle">Kurva pelatihan 15 epoch</h3>
-            <span class="stage-subtitle" style="margin:0;">Klik gambar untuk memperbesar</span>
+            <h3 class="stage-title" id="visPrimaryTitle">Training curves (15 epochs)</h3>
+            <span class="stage-subtitle" style="margin:0;">Click image to enlarge</span>
           </div>
           <button class="vis-btn" id="visPrimaryBtn" type="button">
-            <img id="visPrimaryImg" alt="Kurva pelatihan" />
+            <img id="visPrimaryImg" alt="Training curves" />
           </button>
         </div>
 
@@ -1381,18 +1061,17 @@
     </section>
   </main>
 
-  <!-- Accessible Image Lightbox Modal -->
   <div class="modal-backdrop" id="imageModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-dialog">
       <div class="modal-head">
-        <h3 class="stage-title" id="modalTitle">Pratinjau visualisasi</h3>
-        <button class="icon-btn" id="btnCloseModal" type="button" aria-label="Tutup dialog">
-          <span>Tutup</span>
+        <h3 class="stage-title" id="modalTitle">Chart preview</h3>
+        <button class="icon-btn" id="btnCloseModal" type="button" aria-label="Close modal">
+          <span>Close</span>
           <kbd>Esc</kbd>
         </button>
       </div>
       <div class="modal-body">
-        <img id="modalImg" alt="Visualisasi diperbesar" />
+        <img id="modalImg" alt="Enlarged visualization" />
       </div>
     </div>
   </div>
@@ -1428,7 +1107,7 @@
       $("statusDot").className = state.busy ? "live-dot busy" : "live-dot";
     }
 
-    function setLoading(isLoading, label = "Memproses potongan ROI...") {
+    function setLoading(isLoading, label = "Processing ROI patches...") {
       state.busy = isLoading;
       $("loadingText").textContent = label;
       $("stageLoading").classList.toggle("visible", isLoading);
@@ -1437,13 +1116,12 @@
       $("statusDot").className = isLoading ? "live-dot busy" : "live-dot";
     }
 
-    // Theme Toggle (R-21 & R-34: both Dark and Light fully verified)
     function applyTheme(theme) {
       document.documentElement.setAttribute("data-theme", theme);
       const isDark = theme === "dark";
       $("themeIconSun").style.display = isDark ? "block" : "none";
       $("themeIconMoon").style.display = isDark ? "none" : "block";
-      $("themeText").textContent = isDark ? "Terang" : "Gelap";
+      $("themeText").textContent = isDark ? "Light" : "Dark";
       try { localStorage.setItem("parking_theme", theme); } catch (_) {}
       if (state.mode === "upload" && !state.uploadedImageObj) {
         redrawUploadCanvas();
@@ -1455,11 +1133,9 @@
       applyTheme(current === "dark" ? "light" : "dark");
     });
 
-    // Tab Navigation (ARIA + keyboard)
     function switchTab(tabKey) {
       document.querySelectorAll(".nav-tab").forEach((btn) => {
-        const active = btn.dataset.tab === tabKey;
-        btn.setAttribute("aria-selected", String(active));
+        btn.setAttribute("aria-selected", String(btn.dataset.tab === tabKey));
       });
       document.querySelectorAll(".tab-panel").forEach((panel) => {
         panel.classList.toggle("active", panel.id === "panel-" + tabKey);
@@ -1470,7 +1146,6 @@
       btn.addEventListener("click", () => switchTab(btn.dataset.tab));
     });
 
-    // Source Mode Toggle
     function setMode(mode) {
       state.mode = mode;
       clearError();
@@ -1502,9 +1177,9 @@
       $("resultImg").hidden = true;
       $("stageEmpty").hidden = true;
       canvas.hidden = false;
-      $("stageTitle").textContent = "Pratinjau kamera dan koordinat ROI";
-      $("stageSubtitle").textContent = sample.title + " (" + sample.total_slots + " koordinat ROI siap diproses)";
-      $("sampleSlotsBadge").textContent = sample.total_slots + " slot";
+      $("stageTitle").textContent = "Camera preview and ROI coordinates";
+      $("stageSubtitle").textContent = sample.title + " (" + sample.total_slots + " ROI coordinates ready)";
+      $("sampleSlotsBadge").textContent = sample.total_slots + " slots";
       $("sampleRes").textContent = sample.width + "x" + sample.height + " px";
       $("sampleTime").textContent = sample.timestamp;
 
@@ -1525,13 +1200,13 @@
     }
 
     function redrawUploadCanvas() {
-      $("roiCountLabel").textContent = state.customRois.length + " ROI";
+      $("roiCountLabel").textContent = state.customRois.length + " ROIs";
       if (!state.uploadedImageObj) {
         canvas.hidden = true;
         $("resultImg").hidden = true;
         $("stageEmpty").hidden = false;
-        $("stageTitle").textContent = "Editor ROI interaktif";
-        $("stageSubtitle").textContent = "Unggah foto lahan parkir untuk mulai menggambar kotak slot";
+        $("stageTitle").textContent = "Interactive ROI editor";
+        $("stageSubtitle").textContent = "Upload a parking lot photo to start drawing slot boxes";
         return;
       }
       $("stageEmpty").hidden = true;
@@ -1618,8 +1293,8 @@
         const img = new Image();
         img.onload = () => {
           state.uploadedImageObj = img;
-          $("stageTitle").textContent = "Editor ROI interaktif";
-          $("stageSubtitle").textContent = "Klik dan tarik pada foto untuk menandai tiap slot parkir";
+          $("stageTitle").textContent = "Interactive ROI editor";
+          $("stageSubtitle").textContent = "Click and drag on the photo to mark each parking stall";
           redrawUploadCanvas();
         };
         img.src = reader.result;
@@ -1652,7 +1327,7 @@
     function buildPayload(includePatches = true) {
       const threshold = parseFloat($("thresholdRange").value);
       if (state.mode === "sample") {
-        if (!state.selectedSample) throw new Error("Sampel kamera PKLot belum tersedia.");
+        if (!state.selectedSample) throw new Error("No PKLot camera sample is available.");
         return {
           model_type: $("modelSelect").value,
           threshold,
@@ -1660,8 +1335,8 @@
           include_patches: includePatches,
         };
       }
-      if (!state.uploadedDataUrl) throw new Error("Unggah foto area parkir terlebih dahulu.");
-      if (state.customRois.length === 0) throw new Error("Gambar minimal satu kotak ROI di atas foto sebelum mendeteksi.");
+      if (!state.uploadedDataUrl) throw new Error("Upload a parking lot photo first.");
+      if (state.customRois.length === 0) throw new Error("Draw at least one ROI box on the image before running detection.");
       return {
         model_type: $("modelSelect").value,
         threshold,
@@ -1672,7 +1347,7 @@
     }
 
     function updateTelemetry(data, modelLabel) {
-      $("kpiTotal").textContent = data.total_slots + " slot";
+      $("kpiTotal").textContent = data.total_slots + " slots";
       $("kpiEmpty").textContent = String(data.empty_count);
       $("kpiOccupied").textContent = String(data.occupied_count);
       $("kpiRate").textContent = data.occupancy_rate.toFixed(1) + "%";
@@ -1686,8 +1361,8 @@
 
       $("kpiGtAcc").textContent =
         data.gt_accuracy !== null && data.gt_accuracy !== undefined
-          ? "Cocok ground truth: " + data.gt_accuracy.toFixed(2) + "% (" + data.gt_correct + "/" + data.gt_total + ")"
-          : "Mode upload manual tanpa ground truth";
+          ? "Ground truth match: " + data.gt_accuracy.toFixed(2) + "% (" + data.gt_correct + "/" + data.gt_total + ")"
+          : "Custom upload mode (no ground truth)";
     }
 
     function renderSlots() {
@@ -1705,12 +1380,12 @@
       });
 
       $("slotsSummary").textContent =
-        "Menampilkan " + filtered.length + " dari " + all.length + " potongan ROI (64x64 px)";
+        "Showing " + filtered.length + " of " + all.length + " cropped ROI patches (64x64 px)";
 
       if (filtered.length === 0) {
         $("slotsGrid").hidden = true;
         $("slotsEmpty").hidden = false;
-        $("slotsEmpty").innerHTML = "<p>Tidak ada slot yang cocok dengan filter ini.</p>";
+        $("slotsEmpty").innerHTML = "<p>No parking slots match this filter.</p>";
         return;
       }
 
@@ -1720,19 +1395,17 @@
         .map((s) => {
           const idStr = "#" + String(s.slot_id).padStart(2, "0");
           const mismatch = s.is_match === false;
-          const gtLine = s.ground_truth
-            ? `<div class="slot-gt mono">GT: ${s.ground_truth}</div>`
-            : "";
+          const gtLine = s.ground_truth ? `<div class="slot-gt mono">GT: ${s.ground_truth}</div>` : "";
           return `
             <div class="slot-item ${mismatch ? "mismatch" : ""}">
               <div class="slot-top mono">
                 <span>${idStr}</span>
                 <span>${(s.confidence * 100).toFixed(0)}%</span>
               </div>
-              ${s.patch_b64 ? `<img src="data:image/jpeg;base64,${s.patch_b64}" alt="Potongan ROI slot ${s.slot_id}" />` : ""}
+              ${s.patch_b64 ? `<img src="data:image/jpeg;base64,${s.patch_b64}" alt="ROI patch slot ${s.slot_id}" />` : ""}
               <div class="slot-status ${s.label}">
                 <span class="stat-dot ${s.label}"></span>
-                <span>${s.label === "empty" ? "Kosong" : "Terisi"}</span>
+                <span>${s.label === "empty" ? "Empty" : "Occupied"}</span>
               </div>
               ${gtLine}
             </div>
@@ -1762,7 +1435,7 @@
         return;
       }
 
-      setLoading(true, "Menjalankan inferensi CNN pada seluruh ROI...");
+      setLoading(true, "Running CNN inference across ROI slots...");
       try {
         const res = await fetch("/api/predict", {
           method: "POST",
@@ -1770,7 +1443,7 @@
           body: JSON.stringify(payload),
         });
         const data = await res.json();
-        if (!res.ok) throw new Error(data.detail || "Gagal memproses inferensi.");
+        if (!res.ok) throw new Error(data.detail || "Inference failed.");
 
         const modelName = payload.model_type === "custom_cnn" ? "Custom CNN" : "MobileNetV2";
         updateTelemetry(data, modelName);
@@ -1779,14 +1452,14 @@
         $("compareSection").hidden = true;
         $("resultImg").src = "data:image/jpeg;base64," + data.annotated_image_b64;
         $("resultImg").hidden = false;
-        $("stageTitle").textContent = "Hasil deteksi okupansi (" + modelName + ")";
+        $("stageTitle").textContent = "Occupancy detection result (" + modelName + ")";
         $("stageSubtitle").textContent =
-          data.empty_count + " tersedia, " + data.occupied_count + " terisi dari " + data.total_slots + " slot dalam " + data.inference_ms.toFixed(1) + " ms";
+          data.empty_count + " available, " + data.occupied_count + " occupied out of " + data.total_slots + " slots in " + data.inference_ms.toFixed(1) + " ms";
 
         state.lastSlots = data.slots || [];
         renderSlots();
       } catch (err) {
-        showError(err.message || "Terjadi kesalahan saat menghubungi server.");
+        showError(err.message || "Unable to reach the inference server.");
       } finally {
         setLoading(false);
       }
@@ -1803,7 +1476,7 @@
         return;
       }
 
-      setLoading(true, "Membandingkan Custom CNN dan MobileNetV2...");
+      setLoading(true, "Comparing Custom CNN and MobileNetV2...");
       try {
         const res = await fetch("/api/compare", {
           method: "POST",
@@ -1816,7 +1489,7 @@
           }),
         });
         const data = await res.json();
-        if (!res.ok) throw new Error(data.detail || "Gagal membandingkan kedua model.");
+        if (!res.ok) throw new Error(data.detail || "Model comparison failed.");
 
         const c = data.custom_cnn;
         const m = data.mobilenetv2;
@@ -1824,15 +1497,15 @@
         $("compareSection").hidden = false;
         $("cmpCnnTime").textContent = c.inference_ms.toFixed(1) + " ms";
         $("cmpCnnMeta").textContent =
-          "Kosong: " + c.empty_count + " | Terisi: " + c.occupied_count + (c.gt_accuracy != null ? " | Akurasi: " + c.gt_accuracy.toFixed(2) + "%" : "");
+          "Empty: " + c.empty_count + " | Occupied: " + c.occupied_count + (c.gt_accuracy != null ? " | Accuracy: " + c.gt_accuracy.toFixed(2) + "%" : "");
         $("cmpCnnImg").src = "data:image/jpeg;base64," + c.annotated_image_b64;
 
         $("cmpMobTime").textContent = m.inference_ms.toFixed(1) + " ms";
         $("cmpMobMeta").textContent =
-          "Kosong: " + m.empty_count + " | Terisi: " + m.occupied_count + (m.gt_accuracy != null ? " | Akurasi: " + m.gt_accuracy.toFixed(2) + "%" : "");
+          "Empty: " + m.empty_count + " | Occupied: " + m.occupied_count + (m.gt_accuracy != null ? " | Accuracy: " + m.gt_accuracy.toFixed(2) + "%" : "");
         $("cmpMobImg").src = "data:image/jpeg;base64," + m.annotated_image_b64;
       } catch (err) {
-        showError(err.message || "Terjadi kesalahan saat membandingkan model.");
+        showError(err.message || "Unable to compare models.");
       } finally {
         setLoading(false);
       }
@@ -1841,7 +1514,6 @@
     $("btnDetect").addEventListener("click", runDetect);
     $("btnCompare").addEventListener("click", runCompare);
 
-    // Lightbox modal
     function openModal(title, src) {
       $("modalTitle").textContent = title;
       $("modalImg").src = src;
@@ -1858,7 +1530,6 @@
       if (e.target === $("imageModal")) closeModal();
     });
 
-    // Global Keyboard Shortcuts (R, C, Z, Escape)
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && $("imageModal").classList.contains("open")) {
         closeModal();
@@ -1891,9 +1562,9 @@
 
       try {
         const res = await fetch("/api/info");
-        if (!res.ok) throw new Error("Gagal memuat konfigurasi dari server.");
+        if (!res.ok) throw new Error("Failed to load server metadata.");
         const info = await res.json();
-        $("deviceLabel").textContent = "Aktif: " + info.device.toUpperCase();
+        $("deviceLabel").textContent = "Active: " + info.device.toUpperCase();
 
         state.samples = info.samples || [];
         const sel = $("sampleSelect");
@@ -1914,9 +1585,9 @@
           const mm = info.metrics.mobilenetv2;
           const ts = info.metrics.test_set;
           $("evalMeta").textContent =
-            "Evaluasi independen pada " + ts.evaluated_roi_patches.toLocaleString("id-ID") +
-            " potongan ROI uji (" + ts.empty_patches.toLocaleString("id-ID") + " empty, " +
-            ts.occupied_patches.toLocaleString("id-ID") + " occupied) dari " + ts.source_split;
+            "Independent evaluation on " + ts.evaluated_roi_patches.toLocaleString("en-US") +
+            " ROI test patches (" + ts.empty_patches.toLocaleString("en-US") + " empty, " +
+            ts.occupied_patches.toLocaleString("en-US") + " occupied) extracted from " + ts.source_split;
 
           const rows = [
             ["Accuracy", (mc.accuracy * 100).toFixed(2) + "% (" + mc.accuracy.toFixed(4) + ")", (mm.accuracy * 100).toFixed(2) + "% (" + mm.accuracy.toFixed(4) + ")"],
@@ -1932,13 +1603,13 @@
         }
 
         const visTitles = {
-          "kurva_pelatihan.png": "Kurva pelatihan (loss dan akurasi 15 epoch)",
-          "roc_curve_comparison.png": "Perbandingan kurva ROC-AUC",
+          "kurva_pelatihan.png": "Training curves (loss and accuracy across 15 epochs)",
+          "roc_curve_comparison.png": "ROC-AUC curve comparison",
           "confusion_matrix_custom_cnn.png": "Confusion matrix: Custom CNN",
           "confusion_matrix_mobilenetv2.png": "Confusion matrix: MobileNetV2",
           "error_analysis_custom_cnn.png": "Error analysis: Custom CNN",
           "error_analysis_mobilenetv2.png": "Error analysis: MobileNetV2",
-          "roi_dashboard_demo.png": "Deteksi ROI full-frame pada sampel CCTV PKLot",
+          "roi_dashboard_demo.png": "Full-frame ROI detection on PKLot CCTV samples",
         };
 
         const visList = (info.visualizations || []).filter((fn) => fn !== "prototype_dashboard_ui.png");
@@ -1973,7 +1644,7 @@
           btn.addEventListener("click", () => openModal(btn.dataset.modalTitle, btn.dataset.modalSrc));
         });
       } catch (err) {
-        showError(err.message || "Gagal terhubung ke backend aplikasi.");
+        showError(err.message || "Unable to connect to the backend server.");
       }
     }
 

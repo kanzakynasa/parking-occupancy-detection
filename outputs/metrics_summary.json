@@ -1,6 +1,6 @@
 {
   "test_set": {
-    "source_split": "test (1.242 citra full-frame, 70.684 anotasi ROI)",
+    "source_split": "test/ (1,242 full-frame CCTV images, 70,684 ROI annotations)",
     "evaluated_roi_patches": 4000,
     "empty_patches": 2000,
     "occupied_patches": 2000
@@ -48,37 +48,37 @@
         "sample_id": "sample_01",
         "total_slots": 100,
         "gt_accuracy": 100.0,
-        "inference_ms": 196.37
+        "inference_ms": 714.61
       },
       {
         "sample_id": "sample_02",
         "total_slots": 100,
         "gt_accuracy": 100.0,
-        "inference_ms": 201.01
+        "inference_ms": 716.03
       },
       {
         "sample_id": "sample_03",
         "total_slots": 100,
         "gt_accuracy": 100.0,
-        "inference_ms": 221.7
+        "inference_ms": 612.23
       },
       {
         "sample_id": "sample_04",
         "total_slots": 100,
         "gt_accuracy": 100.0,
-        "inference_ms": 208.81
+        "inference_ms": 592.67
       },
       {
         "sample_id": "sample_05",
         "total_slots": 28,
         "gt_accuracy": 96.43,
-        "inference_ms": 74.05
+        "inference_ms": 185.35
       },
       {
         "sample_id": "sample_06",
         "total_slots": 40,
         "gt_accuracy": 100.0,
-        "inference_ms": 104.47
+        "inference_ms": 254.03
       }
     ],
     "mobilenetv2": [
@@ -86,37 +86,37 @@
         "sample_id": "sample_01",
         "total_slots": 100,
         "gt_accuracy": 100.0,
-        "inference_ms": 208.53
+        "inference_ms": 627.0
       },
       {
         "sample_id": "sample_02",
         "total_slots": 100,
         "gt_accuracy": 100.0,
-        "inference_ms": 244.2
+        "inference_ms": 812.62
       },
       {
         "sample_id": "sample_03",
         "total_slots": 100,
         "gt_accuracy": 100.0,
-        "inference_ms": 211.22
+        "inference_ms": 629.13
       },
       {
         "sample_id": "sample_04",
         "total_slots": 100,
         "gt_accuracy": 100.0,
-        "inference_ms": 207.69
+        "inference_ms": 618.4
       },
       {
         "sample_id": "sample_05",
         "total_slots": 28,
         "gt_accuracy": 96.43,
-        "inference_ms": 66.34
+        "inference_ms": 207.7
       },
       {
         "sample_id": "sample_06",
         "total_slots": 40,
         "gt_accuracy": 100.0,
-        "inference_ms": 139.5
+        "inference_ms": 306.94
       }
     ]
   }

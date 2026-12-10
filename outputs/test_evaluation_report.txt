@@ -1,8 +1,8 @@
 ====================================================================
-EVALUASI INDEPENDEN TEST SET (PKLOT ROI-CROP PATCHES 64x64)
+INDEPENDENT TEST SET EVALUATION (PKLOT 64x64 ROI-CROP PATCHES)
 ====================================================================
-Total Patch Uji : 4000 (empty=2000, occupied=2000)
-Sumber Split    : test/ (1.242 citra full-frame PKLot, 70.684 anotasi ROI)
+Evaluated Patches : 4000 (empty=2000, occupied=2000)
+Source Split      : test/ (1,242 PKLot full-frame images, 70,684 ROI annotations)
 
 =================== Custom CNN EVALUATION ===================
 Accuracy  : 0.9728 (97.28%)

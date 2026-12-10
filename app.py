@@ -35,8 +35,8 @@ WEB_DIR = ROOT_DIR / "web"
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 app = FastAPI(
-    title="Deteksi Okupansi Slot Parkir (Hybrid ROI + CNN)",
-    description="Prototype dashboard pemantauan okupansi slot parkir berbasis OpenCV ROI dan PyTorch CNN.",
+    title="Parking Occupancy Detection (Hybrid ROI + CNN)",
+    description="Interactive parking slot occupancy monitoring dashboard powered by OpenCV ROI and PyTorch CNN.",
     version="1.0.0",
 )
 
@@ -52,13 +52,13 @@ def get_model(model_type: str) -> torch.nn.Module:
         canonical = "mobilenetv2"
         ckpt = MODELS_DIR / "best_mobilenet_parking.pth"
     else:
-        raise HTTPException(status_code=400, detail=f"Model tidak dikenal: {model_type}")
+        raise HTTPException(status_code=400, detail=f"Unknown model type: {model_type}")
 
     if canonical not in LOADED_MODELS:
         if not ckpt.exists():
             raise HTTPException(
                 status_code=503,
-                detail=f"File bobot model tidak ditemukan: {ckpt}. Jalankan training terlebih dahulu.",
+                detail=f"Model checkpoint not found: {ckpt}. Run training first.",
             )
         LOADED_MODELS[canonical] = load_trained_model(canonical, str(ckpt), DEVICE)
     return LOADED_MODELS[canonical]
@@ -72,11 +72,11 @@ def load_samples_manifest() -> list[dict[str, Any]]:
 
 
 class PredictRequest(BaseModel):
-    model_type: str = Field(default="custom_cnn", description="custom_cnn atau mobilenetv2")
+    model_type: str = Field(default="mobilenetv2", description="custom_cnn or mobilenetv2")
     threshold: float = Field(default=0.5, ge=0.05, le=0.95)
     sample_id: str | None = Field(default=None)
-    image_b64: str | None = Field(default=None, description="Data URL atau raw base64 image")
-    rois: list[list[float]] | None = Field(default=None, description="Daftar [x, y, w, h]")
+    image_b64: str | None = Field(default=None, description="Data URL or raw base64 image")
+    rois: list[list[float]] | None = Field(default=None, description="List of [x, y, w, h] coordinates")
     include_patches: bool = Field(default=True)
 
 
@@ -96,10 +96,10 @@ def _resolve_input(
         manifest = load_samples_manifest()
         item = next((s for s in manifest if s["id"] == sample_id), None)
         if item is None:
-            raise HTTPException(status_code=404, detail=f"Sampel tidak ditemukan: {sample_id}")
+            raise HTTPException(status_code=404, detail=f"Sample not found: {sample_id}")
         img_path = SAMPLES_DIR / item["file_name"]
         if not img_path.exists():
-            raise HTTPException(status_code=404, detail=f"File gambar sampel hilang: {img_path.name}")
+            raise HTTPException(status_code=404, detail=f"Sample image file missing: {img_path.name}")
         img = Image.open(img_path).convert("RGB")
         use_rois = rois if (rois is not None and len(rois) > 0) else item["rois"]
         gt = item.get("ground_truth") if (rois is None or len(rois) == len(item["rois"])) else None
@@ -111,15 +111,15 @@ def _resolve_input(
             img_bytes = base64.b64decode(raw)
             img = Image.open(io.BytesIO(img_bytes)).convert("RGB")
         except Exception as exc:
-            raise HTTPException(status_code=400, detail=f"Gambar base64 tidak valid: {exc}") from exc
+            raise HTTPException(status_code=400, detail=f"Invalid base64 image payload: {exc}") from exc
         if not rois:
             raise HTTPException(
                 status_code=400,
-                detail="Silakan gambar minimal 1 kotak ROI slot parkir di atas gambar terlebih dahulu.",
+                detail="Draw at least one parking slot ROI box on the image before running detection.",
             )
         return img, rois, None
 
-    raise HTTPException(status_code=400, detail="Harus menyertakan sample_id atau image_b64.")
+    raise HTTPException(status_code=400, detail="Either sample_id or image_b64 must be provided.")
 
 
 @app.get("/", response_class=HTMLResponse)
@@ -212,6 +212,6 @@ def _open_browser_delayed(url: str) -> None:
 
 if __name__ == "__main__":
     url = "http://127.0.0.1:8000"
-    print(f"Menjalankan Smart Parking Occupancy Dashboard di {url} (Device: {DEVICE})")
+    print(f"Starting Parking Occupancy Detection Dashboard at {url} (Device: {DEVICE})")
     threading.Thread(target=_open_browser_delayed, args=(url,), daemon=True).start()
     uvicorn.run(app, host="127.0.0.1", port=8000, log_level="info")
