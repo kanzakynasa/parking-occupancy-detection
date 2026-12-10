@@ -496,6 +496,7 @@ def build_uas_report() -> None:
     # ------------------------------------------------------------------
     set_paragraph_text_preserve_format(
         ps[201],
+        "Link Repository GitHub: https://github.com/kanzakynasa/parking-occupancy-detection | "
         "Link Video Presentasi UTS (YouTube): https://youtu.be/LI5Yxj6auio | "
         "Link Dataset Kaggle: https://www.kaggle.com/datasets/ammarnassanalhajali/pklot-dataset",
     )
