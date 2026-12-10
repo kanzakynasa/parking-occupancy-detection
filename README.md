@@ -2,7 +2,7 @@
 
 A lightweight computer vision and deep learning system for real-time parking slot occupancy detection from CCTV frames, comparing a **Custom 3-Block CNN** baseline against **Transfer Learning (MobileNetV2)** on the **PKLot Dataset**.
 
-**Author:** Zaky Naufal Saleh (`2024071008`), Informatics Program, Universitas Pembangunan Jaya
+**Author:** Kanzaky, Informatics Program
 
 ---
 
@@ -129,4 +129,3 @@ python -m src.evaluate --data-dir data/pklot_raw/extracted --models-dir models -
 ## Links
 
 - **Dataset (Kaggle):** https://www.kaggle.com/datasets/ammarnassanalhajali/pklot-dataset
-- **Presentation Video (YouTube):** https://youtu.be/LI5Yxj6auio
