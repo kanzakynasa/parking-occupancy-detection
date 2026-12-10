@@ -35,7 +35,7 @@ WEB_DIR = ROOT_DIR / "web"
 DEVICE = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 app = FastAPI(
-    title="Smart Parking Occupancy Detection — Hybrid ROI + CNN",
+    title="Deteksi Okupansi Slot Parkir (Hybrid ROI + CNN)",
     description="Prototype dashboard pemantauan okupansi slot parkir berbasis OpenCV ROI dan PyTorch CNN.",
     version="1.0.0",
 )

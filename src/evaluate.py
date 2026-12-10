@@ -262,7 +262,7 @@ def curate_samples_and_roi_demo(
         manifest.append(
             {
                 "id": f"sample_{idx:02d}",
-                "title": f"Kamera PKLot #{idx} — Okupansi {level} ({int(round(occ_ratio * 100))}%)",
+                "title": f"Kamera PKLot #{idx}: Okupansi {level} ({int(round(occ_ratio * 100))}%)",
                 "original_file": img_info["file_name"],
                 "file_name": dst_name,
                 "timestamp": ts_label,
