@@ -1,47 +1,39 @@
-# Demo Video Recording Guide (2 to 3 Minutes)
+# Demo Video Walkthrough (Silent Screen Recording, ~2 Minutes)
 
-This guide walks through recording a concise live demonstration of the **Parking Occupancy Detection (Hybrid ROI + CNN)** prototype using the locally trained PyTorch checkpoints (`best_custom_cnn.pth` and `best_mobilenet_parking.pth`).
-
----
-
-## Setup Before Recording (OBS or Windows Game Bar `Win + Alt + R`)
-
-1. Open the repository folder `parking-occupancy-detection/`.
-2. Double-click **`run_demo.bat`** (or run `python app.py` in a terminal).
-3. Your browser opens **`http://127.0.0.1:8000`** automatically.
-4. Maximize the browser window so all controls and CCTV bounding boxes are crisp.
+Record the screen cleanly without voiceover. Move the cursor steadily and pause **2 to 3 seconds** on each output so viewers can read the bounding boxes and metrics clearly.
 
 ---
 
-## Walkthrough Script (~2.5 Minutes)
+## Before Recording (OBS or Windows Game Bar `Win + Alt + R`)
 
-### 1. Introduction (0:00 to 0:25)
-- **Screen**: Main `ROI Demo` workspace.
-- **Talking points**:
-  > "Hello, this is a live demonstration of the Parking Occupancy Detection system using a Hybrid OpenCV ROI and Deep Learning CNN pipeline trained on the Kaggle PKLot dataset."
+1. Open `parking-occupancy-detection/`.
+2. Double-click **`run_demo.bat`** (or run `python app.py`) and wait for `http://127.0.0.1:8000` to open in your browser.
+3. Maximize the browser window and start screen recording.
 
-### 2. Demo 1: Automatic Detection on PKLot CCTV Samples (0:25 to 1:05)
-- **Actions**:
-  1. Choose a sample from the **Select PKLot frame** dropdown (blue ROI boxes appear automatically).
-  2. Keep **MobileNetV2 (Transfer Learning)** selected and click **Run detection** (or press `R`).
-  3. Point out the green (**Empty / Available**) and red (**Occupied**) boxes, the **Occupancy rate** progress bar, **Ground truth match**, and **Inference time (ms)**.
-  4. Scroll down to the **64x64 ROI patch inspection** grid and filter by **Empty** or **Occupied**.
+---
 
-### 3. Demo 2: Side-by-Side Comparison (Custom CNN vs MobileNetV2) (1:05 to 1:35)
-- **Actions**:
-  1. Pick another camera angle or higher-occupancy sample.
-  2. Click **Compare models** (or press `C`).
-  3. Show both models side by side with slot counts, ground truth accuracy, and latency in milliseconds.
+## Click-by-Click Flow (~2 Minutes, No Audio Needed)
 
-### 4. Demo 3: Custom Photo Upload and Interactive ROI Drawing (1:35 to 2:10)
-- **Actions**:
-  1. Switch source mode to **Upload ROI**.
-  2. Upload any parking lot image (for example from `data/samples/`).
-  3. Click and drag directly on the canvas to draw 3 to 5 parking slot ROI boxes (mixing empty and occupied stalls).
-  4. Click **Run detection** (`R`) to classify the newly drawn slots live.
+### Step 1: PKLot CCTV Sample Detection (0:00 to 0:35)
+1. Hold **2 seconds** on the initial `ROI demo` view showing the CCTV frame with blue ROI boxes.
+2. Select **`PKLot Camera #3: Low Occupancy (30%)`** (100 slots) from **Select PKLot frame**.
+3. Click **`Run detection`** (or press `R`).
+4. Pause **3 seconds** on the annotated result (green/red boxes, **Occupancy rate 30.0%**, **Ground truth match 100.00%**, **Available 70**, **Occupied 30**, inference latency in `ms`).
+5. Scroll down to **`64x64 ROI patch inspection`**, click **`Empty`** (pause 2s), click **`Occupied`** (pause 2s), then scroll back up.
 
-### 5. Closing: Model Evaluation Tab and Theme Toggle (2:10 to 2:35)
-- **Actions**:
-  1. Open the **Model evaluation** tab in the top navigation bar.
-  2. Show the independent test metrics table, **Training Curves (15 Epochs)**, **Confusion Matrices**, **ROC-AUC Comparison**, **Error Analysis**, and **Full-Frame ROI Demo** (click any chart to zoom, press `Esc` to close).
-  3. Optionally click the top-right theme button to show both Dark and Light control-room modes.
+### Step 2: Side-by-Side Comparison (0:35 to 1:00)
+1. Switch **Select PKLot frame** to **`PKLot Camera #5: High Occupancy (96%)`** (or `#4`).
+2. Click **`Compare models`** (or press `C`).
+3. Scroll to **`Side-by-side model comparison`** and pause **4 seconds** showing **Custom CNN (Baseline)** next to **MobileNetV2 (Transfer Learning)**.
+
+### Step 3: Custom Upload and Manual ROI Drawing (1:00 to 1:35)
+1. Scroll up and switch **Camera image source** to **`Upload ROI`**.
+2. Upload any parking lot image (for example `data/samples/sample_04.jpg`).
+3. Click and drag across the canvas to draw **4 ROI boxes** (2 empty stalls and 2 occupied stalls).
+4. Click **`Run detection`** (or press `R`) and pause **3 seconds** showing live green/red classification on the drawn boxes.
+
+### Step 4: Model Evaluation Tab and Theme Switch (1:35 to 2:00)
+1. Click **`Model evaluation`** in the top bar.
+2. Pause **3 seconds** on the independent test set metrics table.
+3. Scroll slowly past **Training curves**, **Confusion matrices**, **ROC-AUC comparison**, **Error analysis**, and **Full-frame ROI detection** (optionally click one chart to zoom and press `Esc` to close).
+4. Optionally click **`Light`** in the top-right corner (pause 2s) to show both themes, then stop recording.
