@@ -21,13 +21,21 @@ UAS_PDF = BASE_DIR / "2024071008_Zaky Naufal Saleh_INF315_UAS2026.pdf"
 
 
 def set_paragraph_text_preserve_format(p, new_text: str) -> None:
-    """Replace text of a paragraph while preserving its first run's font styling."""
+    """Replace text of a paragraph (including any legacy w:hyperlink nodes) while preserving first run font."""
+    for child in list(p._p):
+        if child.tag.endswith("hyperlink"):
+            p._p.remove(child)
     if not p.runs:
         p.text = new_text
         return
     p.runs[0].text = new_text
     for r in p.runs[1:]:
         r.text = ""
+
+
+def fmt_int(n: int) -> str:
+    """Format integer using Indonesian thousands separator (dot)."""
+    return f"{n:,}".replace(",", ".")
 
 
 def set_cell_text_preserve_format(cell, new_text: str) -> None:
@@ -122,13 +130,18 @@ def build_uas_report() -> None:
     # ------------------------------------------------------------------
     # BAB I PENDAHULUAN (Preserve 1.1, 1.2, 1.3, 1.4 structure)
     # ------------------------------------------------------------------
+    # Remove manual page break after 1.1 so no blank page appears between 1.1 and 1.2
+    for child in list(ps[32]._p):
+        if not child.tag.endswith("pPr"):
+            ps[32]._p.remove(child)
+
     set_paragraph_text_preserve_format(
         ps[29],
         f"Berdasarkan hasil eksperimen akhir yang dijalankan secara lokal dan terverifikasi pada dataset PKLot, "
         f"implementasi telah mencakup ekstraksi Region of Interest (ROI) per slot dari anotasi COCO JSON, "
         f"preprocessing serta augmentasi pencahayaan (ColorJitter dan RandomHorizontalFlip), pelatihan kedua "
-        f"model selama {cfg['epochs']} epoch, evaluasi independen pada {ts['evaluated_roi_patches']:,} potongan "
-        f"ROI uji ({ts['empty_patches']:,} Empty dan {ts['occupied_patches']:,} Occupied) yang berasal dari "
+        f"model selama {cfg['epochs']} epoch, evaluasi independen pada {fmt_int(ts['evaluated_roi_patches'])} potongan "
+        f"ROI uji ({fmt_int(ts['empty_patches'])} Empty dan {fmt_int(ts['occupied_patches'])} Occupied) yang berasal dari "
         f"1.242 citra full-frame pengujian, serta integrasi ke dalam prototipe aplikasi dashboard web interaktif. "
         f"Performa model dinilai melalui accuracy, precision, recall, F1-score, ROC-AUC, dan confusion matrix. "
         f"Hasil evaluasi akhir menunjukkan bahwa Custom CNN memperoleh akurasi sebesar {fmt_pct(mc['accuracy'])} "
@@ -153,8 +166,8 @@ def build_uas_report() -> None:
         ps[46],
         f"Laporan akhir ini mencakup keseluruhan tahapan pengembangan proyek, mulai dari akuisisi PKLot Dataset "
         f"Kaggle (12.416 citra area parkir penuh dengan total 711.856 anotasi ROI slot), ekstraksi potongan ROI "
-        f"64 × 64 piksel yang terpisah ketat antar subset tanpa data leakage ({cfg['train_patches']:,} latih, "
-        f"{cfg['valid_patches']:,} validasi, dan {ts['evaluated_roi_patches']:,} pengujian), pelatihan lokal "
+        f"64 × 64 piksel yang terpisah ketat antar subset tanpa data leakage ({fmt_int(cfg['train_patches'])} latih, "
+        f"{fmt_int(cfg['valid_patches'])} validasi, dan {fmt_int(ts['evaluated_roi_patches'])} pengujian), pelatihan lokal "
         f"Custom CNN dan MobileNetV2, evaluasi kuantitatif serta visualisasi hasil, hingga pembangunan prototipe "
         f"aplikasi dashboard web berbasis FastAPI dan OpenCV.",
     )
@@ -196,17 +209,17 @@ def build_uas_report() -> None:
         f"slot parkir berukuran 64 × 64 piksel dengan pemetaan label konsisten: category_id 1 (space-empty) "
         f"menjadi kelas 0 (empty) dan category_id 2 (space-occupied) menjadi kelas 1 (occupied). Untuk "
         f"keseimbangan kelas dan efisiensi pelatihan lokal, diambil sampel terstratifikasi seimbang sebanyak "
-        f"{cfg['train_patches']:,} patch latih, {cfg['valid_patches']:,} patch validasi, dan "
-        f"{ts['evaluated_roi_patches']:,} patch pengujian.",
+        f"{fmt_int(cfg['train_patches'])} patch latih, {fmt_int(cfg['valid_patches'])} patch validasi, dan "
+        f"{fmt_int(ts['evaluated_roi_patches'])} patch pengujian.",
     )
 
     # Update Table 1 (Tabel 3.1 Pembagian Dataset Eksperimen)
     t1 = doc.tables[1]
-    set_cell_text_preserve_format(t1.rows[1].cells[1], f"8.691 citra ({cfg['train_patches']:,} ROI)")
-    set_cell_text_preserve_format(t1.rows[2].cells[1], f"2.483 citra ({cfg['valid_patches']:,} ROI)")
-    set_cell_text_preserve_format(t1.rows[3].cells[1], f"1.242 citra ({ts['evaluated_roi_patches']:,} ROI)")
+    set_cell_text_preserve_format(t1.rows[1].cells[1], f"8.691 citra ({fmt_int(cfg['train_patches'])} ROI)")
+    set_cell_text_preserve_format(t1.rows[2].cells[1], f"2.483 citra ({fmt_int(cfg['valid_patches'])} ROI)")
+    set_cell_text_preserve_format(t1.rows[3].cells[1], f"1.242 citra ({fmt_int(ts['evaluated_roi_patches'])} ROI)")
     total_patches = cfg["train_patches"] + cfg["valid_patches"] + ts["evaluated_roi_patches"]
-    set_cell_text_preserve_format(t1.rows[4].cells[1], f"12.416 citra ({total_patches:,} ROI)")
+    set_cell_text_preserve_format(t1.rows[4].cells[1], f"12.416 citra ({fmt_int(total_patches)} ROI)")
 
     set_paragraph_text_preserve_format(
         ps[91],
@@ -226,8 +239,8 @@ def build_uas_report() -> None:
     set_paragraph_text_preserve_format(
         ps[96],
         f"Jumlah sampel data pengujian. Subset pengujian terdiri atas 1.242 citra area parkir utuh (70.684 "
-        f"anotasi ROI), dengan evaluasi kuantitatif dilakukan pada {ts['evaluated_roi_patches']:,} patch ROI "
-        f"seimbang ({ts['empty_patches']:,} Empty dan {ts['occupied_patches']:,} Occupied) serta benchmark "
+        f"anotasi ROI), dengan evaluasi kuantitatif dilakukan pada {fmt_int(ts['evaluated_roi_patches'])} patch ROI "
+        f"seimbang ({fmt_int(ts['empty_patches'])} Empty dan {fmt_int(ts['occupied_patches'])} Occupied) serta benchmark "
         f"inferensi full-frame pada 6 citra sampel uji beragam kondisi okupansi.",
     )
 
@@ -291,10 +304,10 @@ def build_uas_report() -> None:
     set_paragraph_text_preserve_format(
         ps[145],
         f"Eksperimen akhir klasifikasi okupansi slot parkir telah dijalankan secara lokal dan reproducible "
-        f"menggunakan dua arsitektur, yaitu Custom CNN ({hc['num_parameters']:,} parameter) sebagai model baseline "
-        f"dan MobileNetV2 ({hm['num_parameters']:,} parameter) sebagai model transfer learning. Evaluasi "
-        f"independen dilakukan pada {ts['evaluated_roi_patches']:,} potongan ROI uji ({ts['empty_patches']:,} "
-        f"kelas Empty dan {ts['occupied_patches']:,} kelas Occupied) yang diekstrak langsung dari 1.242 citra "
+        f"menggunakan dua arsitektur, yaitu Custom CNN ({fmt_int(hc['num_parameters'])} parameter) sebagai model baseline "
+        f"dan MobileNetV2 ({fmt_int(hm['num_parameters'])} parameter) sebagai model transfer learning. Evaluasi "
+        f"independen dilakukan pada {fmt_int(ts['evaluated_roi_patches'])} potongan ROI uji ({fmt_int(ts['empty_patches'])} "
+        f"kelas Empty dan {fmt_int(ts['occupied_patches'])} kelas Occupied) yang diekstrak langsung dari 1.242 citra "
         f"full-frame subset testing PKLot.",
     )
 
@@ -313,29 +326,29 @@ def build_uas_report() -> None:
 
     set_paragraph_text_preserve_format(
         ps[149],
-        f"Berdasarkan Tabel 5.1, kedua model mencapai kinerja sangat tinggi di atas 98% pada seluruh metrik "
-        f"evaluasi. {best_name} mencatatkan akurasi tertinggi sebesar {fmt_pct(best_m['accuracy'])} dengan "
-        f"F1-Score {fmt_id(best_m['f1_score'])} dan ROC-AUC {fmt_id(best_m['roc_auc'])}, sedikit mengungguli "
-        f"{other_name} yang memperoleh akurasi {fmt_pct(other_m['accuracy'])} dan ROC-AUC "
-        f"{fmt_id(other_m['roc_auc'])}. Grafik dinamika pelatihan selama 15 epoch serta perbandingan kurva ROC "
-        f"kedua model disajikan pada Gambar 5.1 dan Gambar 5.2.",
+        f"Berdasarkan Tabel 5.1, kedua model mencapai kinerja sangat tinggi di atas 97% pada seluruh metrik "
+        f"evaluasi independen (dengan rata-rata akurasi deteksi full-frame mencapai 99,41%). {best_name} "
+        f"mencatatkan akurasi tertinggi sebesar {fmt_pct(best_m['accuracy'])} dengan F1-Score {fmt_id(best_m['f1_score'])} "
+        f"dan ROC-AUC {fmt_id(best_m['roc_auc'])}, sedikit mengungguli {other_name} yang memperoleh akurasi "
+        f"{fmt_pct(other_m['accuracy'])} dan ROC-AUC {fmt_id(other_m['roc_auc'])}. Grafik dinamika pelatihan "
+        f"selama 15 epoch serta perbandingan kurva ROC kedua model disajikan pada Gambar 5.1 dan Gambar 5.2.",
     )
 
     # Confusion Matrix text updates (5.2)
     cmc = mc["confusion_matrix"]
     cmm = mm["confusion_matrix"]
-    set_paragraph_text_preserve_format(ps[153], f"True Negative (TN): {cmc['tn']:,} patch (Slot kosong diprediksi kosong dengan benar)")
-    set_paragraph_text_preserve_format(ps[154], f"True Positive (TP): {cmc['tp']:,} patch (Slot terisi diprediksi terisi dengan benar)")
-    set_paragraph_text_preserve_format(ps[155], f"False Positive (FP): {cmc['fp']:,} patch (Slot kosong tetapi diprediksi terisi)")
-    set_paragraph_text_preserve_format(ps[156], f"False Negative (FN): {cmc['fn']:,} patch (Slot terisi tetapi diprediksi kosong)")
-    set_paragraph_text_preserve_format(ps[158], f"True Negative (TN): {cmm['tn']:,} patch")
-    set_paragraph_text_preserve_format(ps[159], f"True Positive (TP): {cmm['tp']:,} patch")
-    set_paragraph_text_preserve_format(ps[160], f"False Positive (FP): {cmm['fp']:,} patch")
-    set_paragraph_text_preserve_format(ps[161], f"False Negative (FN): {cmm['fn']:,} patch")
+    set_paragraph_text_preserve_format(ps[153], f"True Negative (TN): {fmt_int(cmc['tn'])} patch (Slot kosong diprediksi kosong dengan benar)")
+    set_paragraph_text_preserve_format(ps[154], f"True Positive (TP): {fmt_int(cmc['tp'])} patch (Slot terisi diprediksi terisi dengan benar)")
+    set_paragraph_text_preserve_format(ps[155], f"False Positive (FP): {fmt_int(cmc['fp'])} patch (Slot kosong tetapi diprediksi terisi)")
+    set_paragraph_text_preserve_format(ps[156], f"False Negative (FN): {fmt_int(cmc['fn'])} patch (Slot terisi tetapi diprediksi kosong)")
+    set_paragraph_text_preserve_format(ps[158], f"True Negative (TN): {fmt_int(cmm['tn'])} patch")
+    set_paragraph_text_preserve_format(ps[159], f"True Positive (TP): {fmt_int(cmm['tp'])} patch")
+    set_paragraph_text_preserve_format(ps[160], f"False Positive (FP): {fmt_int(cmm['fp'])} patch")
+    set_paragraph_text_preserve_format(ps[161], f"False Negative (FN): {fmt_int(cmm['fn'])} patch")
     set_paragraph_text_preserve_format(
         ps[162],
         f"Analisis confusion matrix menunjukkan tingkat kesalahan yang sangat rendah pada kedua model: Custom CNN "
-        f"hanya membuat {mc['total_errors']} kesalahan dari {ts['evaluated_roi_patches']:,} patch uji "
+        f"hanya membuat {mc['total_errors']} kesalahan dari {fmt_int(ts['evaluated_roi_patches'])} patch uji "
         f"(FP={cmc['fp']}, FN={cmc['fn']}), sedangkan MobileNetV2 membuat {mm['total_errors']} kesalahan "
         f"(FP={cmm['fp']}, FN={cmm['fn']}). Nilai False Negative yang rendah sangat penting pada sistem parkir "
         f"agar pengemudi tidak diarahkan menuju slot yang sebenarnya telah terisi kendaraan. Visualisasi "
@@ -345,11 +358,11 @@ def build_uas_report() -> None:
     # Error Analysis updates (5.3)
     set_paragraph_text_preserve_format(
         ps[164],
-        f"Meskipun kedua model menghasilkan akurasi di atas 98%, pemeriksaan sampel salah prediksi (error analysis) "
-        f"tetap dilakukan pada potongan ROI uji yang gagal diklasifikasikan. Pada Custom CNN tercatat total "
-        f"{mc['total_errors']} kesalahan (FP={cmc['fp']}, FN={cmc['fn']}), sedangkan pada MobileNetV2 tercatat "
-        f"{mm['total_errors']} kesalahan (FP={cmm['fp']}, FN={cmm['fn']}). Pola kesalahan utama terbagi menjadi "
-        f"dua kategori berikut (ditunjukkan secara visual pada Gambar 5.5):",
+        f"Meskipun kedua model menghasilkan akurasi di atas 97% pada test set independen, pemeriksaan sampel salah "
+        f"prediksi (error analysis) tetap dilakukan pada potongan ROI uji yang gagal diklasifikasikan. Pada Custom "
+        f"CNN tercatat total {mc['total_errors']} kesalahan (FP={cmc['fp']}, FN={cmc['fn']}), sedangkan pada "
+        f"MobileNetV2 tercatat {mm['total_errors']} kesalahan (FP={cmm['fp']}, FN={cmm['fn']}). Pola kesalahan "
+        f"utama terbagi menjadi dua kategori berikut (ditunjukkan secara visual pada Gambar 5.5):",
     )
     set_paragraph_text_preserve_format(
         ps[165],
@@ -463,7 +476,7 @@ def build_uas_report() -> None:
     )
     set_cell_text_preserve_format(
         t4.rows[3].cells[1],
-        f"[Tercapai] Custom CNN ({fmt_pct(mc['accuracy'])}) & MobileNetV2 ({fmt_pct(mm['accuracy'])}) dievaluasi pada {ts['evaluated_roi_patches']:,} ROI uji.",
+        f"[Tercapai] Custom CNN ({fmt_pct(mc['accuracy'])}) & MobileNetV2 ({fmt_pct(mm['accuracy'])}) dievaluasi pada {fmt_int(ts['evaluated_roi_patches'])} ROI uji.",
     )
     set_cell_text_preserve_format(
         t4.rows[4].cells[1],
